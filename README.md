@@ -20,9 +20,11 @@ git add .
 git commit -m "init: company profile PT. ABEZUDA JAYA KAPITAL"
 ```
 
-## Cara Mengganti Logo (Saat Logo Sudah Siap)
-1. Simpan file logo baru ke folder `assets/` (misalnya `assets/logo.png` atau `assets/logo.svg`).
-2. Di semua file `.html` (10 halaman), ganti `assets/logo-placeholder.svg` pada `<link rel="icon">` dan elemen `.brand-logo` di `<header>` dan `<footer>` menjadi `assets/logo.png`.
+## Logo
+- `assets/logo-ak.png` — logo AK (hijau-emas) di kotak putih, dipakai di header & footer semua halaman.
+- `assets/logo-ak-transparan.png` — logo tanpa latar, untuk dokumen/cetak.
+- `assets/favicon.ico` (16–256 px), `assets/favicon-32.png`, `assets/apple-touch-icon.png` — ikon tab browser & layar HP.
+- Untuk mengganti logo: timpa file-file di atas dengan nama yang sama.
 
 ## Checklist Data yang Perlu Diisi Sebelum Submit ke Bappebti
 - [ ] Nomor Akta Pendirian & SK Kemenkumham PT. ABEZUDA JAYA KAPITAL
