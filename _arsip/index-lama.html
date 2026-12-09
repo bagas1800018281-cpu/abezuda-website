@@ -1,0 +1,3572 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PT. ABEZUDA JAYA KAPITAL — Penasihat Berjangka &amp; Arsitektur Kuantitatif Equomatic</title>
+  <meta name="description" content="PT. ABEZUDA JAYA KAPITAL — Perusahaan Penasihat Berjangka berbasis teknologi kuantitatif Equomatic Engine: riset terukur, sistem Expert Advisor terkendali penuh nasabah (Perba Bappebti No. 12/2022), dan tata kelola non-kustodian.">
+  <meta name="theme-color" content="#05080A">
+  <link rel="icon" type="image/svg+xml" href="assets/logo-placeholder.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('ajk-theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', saved === 'light' ? 'light' : 'dark');
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --page: #05080A;
+      --panel: #0A1116;
+      --card-bg: #0C141A;
+      --line: #17232B;
+      --line-soft: rgba(23, 35, 43, 0.72);
+      --strong: #F2F7F5;
+      --body: #9CB0B1;
+      --muted: #6C8085;
+      --mint: #00F59B;
+      --mint-ink: #00F59B;
+      --bear: #FF4D5E;
+      --gold: #F5B524;
+      --cyan: #22D3EE;
+      --blue: #3B82F6;
+      --violet: #A78BFA;
+      --wash: rgba(0, 245, 155, 0.08);
+      --edge: rgba(0, 245, 155, 0.30);
+      --gold-wash: rgba(245, 181, 36, 0.10);
+      --gold-edge: rgba(245, 181, 36, 0.35);
+      --bear-wash: rgba(255, 77, 94, 0.10);
+      --bear-edge: rgba(255, 77, 94, 0.34);
+      --on-mint: #03140C;
+      --glass: rgba(6, 10, 13, 0.92);
+      --viz-bg: radial-gradient(circle at 70% 30%, rgba(0, 245, 155, 0.10), transparent 60%), #081015;
+      --shadow: 0 28px 75px -32px rgba(0, 0, 0, 0.9);
+      --text-glow: 0 0 38px rgba(0, 245, 155, 0.25);
+      --font-display: 'Sora', 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      color-scheme: dark;
+    }
+
+    :root[data-theme="light"] {
+      --page: #F3F6F4;
+      --panel: #FFFFFF;
+      --card-bg: #FFFFFF;
+      --line: #D3DDD9;
+      --line-soft: rgba(205, 217, 212, 0.85);
+      --strong: #07130E;
+      --body: #3F4F51;
+      --muted: #5A6A6D;
+      --mint: #00F59B;
+      --mint-ink: #007A4D;
+      --bear: #D61F45;
+      --gold: #9A5F0C;
+      --cyan: #0891B2;
+      --blue: #2563EB;
+      --violet: #7C3AED;
+      --wash: rgba(0, 143, 90, 0.08);
+      --edge: rgba(0, 143, 90, 0.32);
+      --gold-wash: rgba(183, 121, 31, 0.09);
+      --gold-edge: rgba(183, 121, 31, 0.36);
+      --bear-wash: rgba(214, 31, 69, 0.08);
+      --bear-edge: rgba(214, 31, 69, 0.32);
+      --on-mint: #03140C;
+      --glass: rgba(248, 250, 249, 0.96);
+      --viz-bg: radial-gradient(circle at 70% 30%, rgba(0, 145, 92, 0.08), transparent 60%), #F7FAF9;
+      --shadow: 0 24px 60px -30px rgba(7, 19, 14, 0.22);
+      --text-glow: none;
+      color-scheme: light;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: var(--page); scroll-behavior: smooth; overflow-x: hidden; }
+    [id] { scroll-margin-top: 88px; }
+    body {
+      background: var(--page);
+      color: var(--body);
+      font-family: var(--font-sans);
+      font-size: 15.5px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    ul, ol { list-style: none; }
+    :focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; border-radius: 8px; }
+
+    .wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .mono { font-family: var(--font-mono); }
+    .ic {
+      width: 17px;
+      height: 17px;
+      flex: none;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Ticker Tape (Equomatic Signature) */
+    .tape {
+      border-bottom: 1px solid var(--line);
+      background: var(--panel);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: .06em;
+      overflow: hidden;
+    }
+    .tape-track {
+      display: flex;
+      width: max-content;
+      gap: 36px;
+      padding: 8px 0;
+      animation: tape-scroll 42s linear infinite;
+    }
+    .tape:hover .tape-track { animation-play-state: paused; }
+    @keyframes tape-scroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    .tape-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      color: var(--muted);
+    }
+    .tape-item b { color: var(--strong); font-weight: 700; }
+    .tape-item .tri { color: var(--mint-ink); font-size: 9px; font-style: normal; }
+
+    /* Sticky Glass Header */
+    .site-head {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line-soft);
+      box-shadow: 0 10px 30px -20px rgba(0, 0, 0, 0.4);
+    }
+    .head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      height: 72px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      flex: none;
+    }
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1.5px solid var(--edge);
+      box-shadow: 0 0 16px rgba(0, 245, 155, 0.22);
+      flex: none;
+    }
+    .brand-copy {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.18;
+    }
+    .brand-name {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 14.5px;
+      color: var(--strong);
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--mint-ink);
+      white-space: nowrap;
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 10px var(--mint);
+      flex: none;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .nav a {
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--body);
+      white-space: nowrap;
+      transition: color .2s, background .2s;
+    }
+    .nav a:hover {
+      color: var(--strong);
+      background: var(--wash);
+    }
+
+    .head-cta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: none;
+    }
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      color: var(--strong);
+      flex: none;
+      transition: border-color .2s, background .2s;
+    }
+    .icon-btn:hover { border-color: var(--edge); background: var(--wash); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform .22s, box-shadow .22s, border-color .22s, background .22s;
+    }
+    .btn.primary {
+      background: var(--mint);
+      color: var(--on-mint);
+      box-shadow: 0 10px 30px -10px rgba(0, 245, 155, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    .btn.primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 38px -10px rgba(0, 245, 155, 0.88);
+    }
+    .btn.ghost {
+      background: var(--card-bg);
+      color: var(--strong);
+      border-color: var(--line);
+    }
+    .btn.ghost:hover {
+      border-color: var(--edge);
+      background: var(--wash);
+      transform: translateY(-2px);
+    }
+    .btn.sm { padding: 8px 13px; font-size: 12.5px; border-radius: 10px; }
+    .btn-disabled { opacity: .48; cursor: not-allowed; box-shadow: none !important; transform: none !important; }
+
+    .menu-btn {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--card-bg);
+      color: var(--strong);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .mobile-drawer {
+      display: none;
+      border-top: 1px solid var(--line);
+      background: var(--panel);
+      padding: 14px 24px 20px;
+    }
+    .mobile-drawer.open { display: block; }
+    .mobile-drawer a {
+      display: block;
+      padding: 10px 0;
+      font-weight: 600;
+      color: var(--strong);
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .drawer-cta { margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap; }
+
+    /* Hero with Animated Equomatic Canvas Background */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.62;
+      transition: opacity 0.4s ease;
+    }
+    :root[data-theme="light"] .hero-canvas { opacity: 0.52; }
+    .hero-veil {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, var(--page) 10%, transparent 62%),
+        linear-gradient(0deg, var(--page) 0%, transparent 28%);
+      opacity: 0.88;
+    }
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 40px;
+      align-items: center;
+      padding: 64px 0 88px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      color: var(--mint-ink);
+      background: var(--wash);
+      border: 1px solid var(--edge);
+      padding: 7px 14px;
+      border-radius: 999px;
+    }
+    .shiny-text {
+      background: linear-gradient(110deg, var(--mint-ink) 35%, #FFFFFF 50%, var(--mint-ink) 65%);
+      background-size: 240% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shiny-sweep 3.4s linear infinite;
+    }
+    :root[data-theme="light"] .shiny-text {
+      background: linear-gradient(110deg, var(--mint-ink) 35%, #07130E 50%, var(--mint-ink) 65%);
+      background-size: 240% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+    @keyframes shiny-sweep {
+      0% { background-position: 180% 0; }
+      100% { background-position: -60% 0; }
+    }
+    .hero h1 {
+      margin-top: 20px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(30px, 3.8vw, 48px);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: var(--strong);
+    }
+    .hero h1 .grad {
+      display: block;
+      color: var(--mint-ink);
+      text-shadow: var(--text-glow);
+    }
+    .dec-enc { color: var(--gold); }
+    .hero-lede {
+      margin-top: 18px;
+      font-size: 16.5px;
+      line-height: 1.72;
+      max-width: 56ch;
+      color: var(--body);
+    }
+    .hero-actions {
+      margin-top: 28px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .trust-strip {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line-soft);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 18px;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--strong);
+    }
+    .trust-ic {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--wash);
+      border: 1px solid var(--edge);
+      color: var(--mint-ink);
+      display: grid;
+      place-items: center;
+      flex: none;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    /* Animated Conic Border Beam Card + 3D Cursor Tilt & Glare (Equomatic Style) */
+    .tilt {
+      will-change: transform;
+      --px: .5;
+      --py: .5;
+      --hover: 0;
+      position: relative;
+    }
+    .tilt::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: 20;
+      opacity: var(--hover);
+      background: radial-gradient(480px circle at calc(var(--px) * 100%) calc(var(--py) * 100%), rgba(255, 255, 255, 0.08), transparent 45%);
+      transition: opacity .25s ease;
+    }
+    .beam-shell {
+      position: relative;
+      padding: 1.5px;
+      border-radius: 24px;
+      overflow: hidden;
+      isolation: isolate;
+      background: var(--line);
+      box-shadow: var(--shadow);
+    }
+    .beam-shell::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      left: 50%;
+      top: 50%;
+      width: 180%;
+      aspect-ratio: 1;
+      background: conic-gradient(from 0deg, transparent 0 48%, var(--mint-ink) 64%, var(--gold) 74%, transparent 86%);
+      animation: border-spin 7.5s linear infinite;
+      opacity: 0.85;
+    }
+    .beam-shell:hover::before { animation-duration: 4s; opacity: 1; }
+    @keyframes border-spin {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+    .beam-in {
+      border-radius: 23px;
+      background: var(--panel);
+      padding: 24px;
+    }
+    .score-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .mono-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      color: var(--muted);
+    }
+    .score-head h2 {
+      margin-top: 4px;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--strong);
+    }
+    .badge-mint {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--wash);
+      border: 1px solid var(--edge);
+      color: var(--mint-ink);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .score-rows { margin-top: 14px; display: grid; gap: 9px; }
+    .score-row {
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .score-row span { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+    .score-row strong { font-size: 13px; color: var(--strong); text-align: right; }
+
+    /* Virtual 3D Trading Floor Stage in Hero (Identical to Equomatic FloorScene) */
+    .stage-floor-hero {
+      position: relative;
+      height: 460px;
+      border-radius: 23px;
+      overflow: hidden;
+      background: #05090C;
+      --card-bg: #0C141A;
+      --panel: #0A1116;
+      --line: #1A2830;
+      --body: #93A5A6;
+      --muted: #6B7D82;
+      --strong: #F2F7F5;
+      --mint-ink: #00F59B;
+      color-scheme: dark;
+    }
+    .stage-floor-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      box-shadow: inset 0 0 70px 10px rgba(5, 9, 12, 0.88);
+    }
+    .floor { position: absolute; inset: 0; }
+    .floor-gl { position: absolute; inset: 0; cursor: grab; touch-action: pan-y; }
+    .floor-gl canvas { display: block; width: 100%; height: 100%; }
+    .floor-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .floor-label {
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .03em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      color: var(--body);
+      background: rgba(12, 20, 26, 0.85);
+      border: 1px solid var(--line);
+      opacity: .78;
+      transition: opacity .35s, color .35s, border-color .35s, box-shadow .35s;
+      will-change: transform;
+    }
+    .floor-label.on, .floor-label.hot {
+      opacity: 1;
+      color: #F2F7F5;
+      border-color: var(--c);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 22%, transparent), 0 6px 18px -6px var(--c);
+    }
+    .floor-label.on::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      margin-right: 6px;
+      border-radius: 50%;
+      background: var(--c);
+      vertical-align: middle;
+      animation: pulse-dot 1s infinite;
+    }
+    @keyframes pulse-dot { 50% { opacity: 0.3; } }
+    .floor-hud {
+      position: absolute;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      color: #8BA0A5;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(5, 9, 12, 0.78);
+      border: 1px solid #1A2830;
+      pointer-events: none;
+      z-index: 4;
+    }
+    .floor-hud-tl { left: 14px; top: 14px; color: #00F59B; }
+    .floor-hud-tr { right: 14px; top: 14px; }
+    .floor-hud-b { left: 50%; bottom: 12px; transform: translateX(-50%); }
+    .floor-hud-b .ic { width: 13px; height: 13px; }
+    .floor-hud .live {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #00F59B;
+      box-shadow: 0 0 8px #00F59B;
+      animation: pulse-dot 1.5s infinite;
+    }
+    @media (max-width: 1160px) { .stage-floor-hero { height: 400px; } }
+    @media (max-width: 640px) { .stage-floor-hero { height: 340px; } }
+
+    /* Instrument Strip (Equomatic Style Overlapping Stats) */
+    .instruments { position: relative; z-index: 3; margin-top: -42px; }
+    .inst-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+    .inst {
+      --c: var(--mint-ink);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 18px;
+      border-radius: 18px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: transform .3s, border-color .3s;
+    }
+    .inst.gold { --c: var(--gold); }
+    .inst.cyan { --c: var(--cyan); }
+    .inst:hover { transform: translateY(-4px); border-color: var(--edge); }
+    .inst-k {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .inst-v {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: clamp(20px, 2vw, 25px);
+      color: var(--c);
+    }
+    .inst-sub { font-size: 12px; color: var(--body); }
+    .rr-bar { display: flex; gap: 4px; height: 18px; margin-top: 2px; }
+    .rr-bar span {
+      display: grid; place-items: center; border-radius: 5px;
+      font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+    }
+    .rr-r { flex: 1; background: var(--bear-wash); color: var(--bear); }
+    .rr-w { flex: 2.4; background: var(--wash); color: var(--mint-ink); }
+    .ping-bars { display: flex; align-items: flex-end; gap: 4px; height: 18px; margin-top: 2px; }
+    .ping-bars i {
+      width: 5px; height: calc(5px + var(--i) * 3px); border-radius: 2px;
+      background: var(--cyan); animation: pingbar 1.5s ease-in-out infinite;
+      animation-delay: calc(var(--i) * .15s);
+    }
+    @keyframes pingbar { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+    [data-reveal] {
+      transform: translateY(18px);
+      opacity: 0.35;
+      transition: transform .8s cubic-bezier(.2, .7, .2, 1), opacity .8s ease;
+    }
+    [data-reveal].in { transform: translateY(0); opacity: 1; }
+
+    /* Sections */
+    .block { padding-top: 92px; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--mint-ink);
+    }
+    .sec-head { max-width: 780px; margin-bottom: 38px; }
+    .sec-head.center { margin: 0 auto 44px; text-align: center; }
+    .sec-title {
+      margin-top: 10px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(26px, 3vw, 38px);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: var(--strong);
+    }
+    .sec-desc {
+      margin-top: 12px;
+      font-size: 15.5px;
+      color: var(--body);
+      line-height: 1.72;
+    }
+
+    /* Narrative, Vision, Mission & Values (Equomatic Visual Depth) */
+    #tentang, #mesin-equomatic, #dokumen { position: relative; isolation: isolate; }
+    #tentang::before, #dokumen::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      left: 50%;
+      top: 40px;
+      width: min(920px, 92vw);
+      height: 380px;
+      transform: translateX(-50%);
+      background: radial-gradient(ellipse at center, var(--wash), transparent 70%);
+      pointer-events: none;
+    }
+    .sec-head-rule {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: end;
+      column-gap: 28px;
+      margin-bottom: 36px;
+    }
+    .sec-head-rule .eyebrow { grid-column: 1 / -1; }
+    .sec-head-rule .sec-desc { grid-column: 1 / -1; }
+    .sec-rule {
+      height: 1px;
+      margin-bottom: 14px;
+      background: linear-gradient(90deg, var(--edge), transparent);
+    }
+
+    .narrative-banner {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 20px;
+      background:
+        radial-gradient(520px circle at 0% 0%, var(--wash), transparent 55%),
+        var(--card-bg);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      transition: border-color .35s ease, box-shadow .35s ease;
+    }
+    .narrative-banner:hover { border-color: var(--edge); }
+    .narrative-copy { display: flex; flex-direction: column; }
+    .narrative-copy .tag { align-self: flex-start; }
+    .narrative-copy h3 {
+      font-family: var(--font-display);
+      font-size: clamp(20px, 2vw, 24px);
+      line-height: 1.28;
+      color: var(--strong);
+    }
+    .narrative-copy p {
+      margin-top: 12px;
+      font-size: 14.5px;
+      color: var(--body);
+      line-height: 1.75;
+    }
+    .narrative-pillars {
+      position: relative;
+      display: grid;
+      gap: 12px;
+      padding-left: 14px;
+    }
+    .narrative-pillars::before {
+      content: "";
+      position: absolute;
+      left: 33px;
+      top: 26px;
+      bottom: 26px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--mint-ink), var(--gold), var(--cyan));
+      opacity: 0.35;
+    }
+    .np-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: 40px minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+      padding: 15px 16px;
+      border-radius: 16px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      transition: transform .3s cubic-bezier(.2,.7,.2,1), border-color .3s, background .3s;
+    }
+    .np-item:hover {
+      transform: translateX(4px);
+      border-color: var(--edge);
+      background: color-mix(in srgb, var(--wash) 55%, var(--panel));
+    }
+    .np-ic {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: var(--wash);
+      border: 1px solid var(--edge);
+      color: var(--mint-ink);
+      position: relative;
+      z-index: 1;
+    }
+    .np-item.tone-gold .np-ic { background: var(--gold-wash); border-color: var(--gold-edge); color: var(--gold); }
+    .np-item.tone-cyan .np-ic { background: color-mix(in srgb, var(--cyan) 12%, transparent); border-color: color-mix(in srgb, var(--cyan) 35%, transparent); color: var(--cyan); }
+    .np-item small {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      color: var(--mint-ink);
+    }
+    .np-item.tone-gold small { color: var(--gold); }
+    .np-item.tone-cyan small { color: var(--cyan); }
+    .np-item h4 {
+      margin-top: 3px;
+      font-family: var(--font-display);
+      font-size: 15px;
+      color: var(--strong);
+    }
+    .np-item p {
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--body);
+      line-height: 1.55;
+    }
+
+    .vm-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 20px;
+      align-items: stretch;
+    }
+    .panel-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: border-color .35s, transform .35s;
+    }
+    .panel-card:hover { border-color: var(--edge); }
+    .panel-card.visi-accent {
+      background:
+        radial-gradient(440px circle at 95% 5%, var(--wash), transparent 60%),
+        var(--card-bg);
+      border-color: color-mix(in srgb, var(--mint-ink) 28%, var(--line));
+    }
+    .panel-card.misi-accent {
+      background:
+        radial-gradient(440px circle at 95% 5%, var(--gold-wash), transparent 60%),
+        var(--card-bg);
+      border-color: color-mix(in srgb, var(--gold) 28%, var(--line));
+    }
+    .card-glyph-bg {
+      position: absolute;
+      right: -18px;
+      bottom: -20px;
+      color: var(--mint-ink);
+      opacity: .06;
+      pointer-events: none;
+    }
+    .panel-card.misi-accent .card-glyph-bg { color: var(--gold); }
+    .card-glyph-bg .ic { width: 150px; height: 150px; stroke-width: 1.2; }
+    .panel-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .m-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      flex: none;
+      background: var(--wash);
+      border: 1px solid var(--edge);
+      color: var(--mint-ink);
+    }
+    .m-icon .ic { width: 21px; height: 21px; }
+    .m-icon.gold { background: var(--gold-wash); border-color: var(--gold-edge); color: var(--gold); }
+    .m-icon.cyan { background: color-mix(in srgb, var(--cyan) 12%, transparent); border-color: color-mix(in srgb, var(--cyan) 35%, transparent); color: var(--cyan); }
+    .m-icon.blue { background: color-mix(in srgb, var(--blue) 12%, transparent); border-color: color-mix(in srgb, var(--blue) 35%, transparent); color: var(--blue); }
+    .m-icon.violet { background: color-mix(in srgb, var(--violet) 12%, transparent); border-color: color-mix(in srgb, var(--violet) 35%, transparent); color: var(--violet); }
+    .panel-head-row .tag { margin-bottom: 0; }
+    .panel-card .tag { align-self: flex-start; }
+    .panel-card h3 {
+      font-family: var(--font-display);
+      font-size: 19px;
+      line-height: 1.35;
+      color: var(--strong);
+    }
+    .panel-card p {
+      margin-top: 11px;
+      font-size: 14.5px;
+      color: var(--body);
+      line-height: 1.72;
+    }
+    .visi-points {
+      margin-top: auto;
+      padding-top: 18px;
+      display: grid;
+      gap: 9px;
+    }
+    .visi-point {
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--strong);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .visi-point b { color: var(--mint-ink); font-family: var(--font-mono); }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      width: fit-content;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--edge);
+      background: var(--wash);
+      color: var(--mint-ink);
+      margin-bottom: 10px;
+    }
+    .tag.gold { color: var(--gold); background: var(--gold-wash); border-color: var(--gold-edge); }
+    .mission-list { margin-top: 14px; display: grid; gap: 10px; font-size: 13.8px; }
+    .mission-list li {
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      transition: border-color .25s, transform .25s;
+    }
+    .mission-list li:hover { border-color: var(--gold-edge); transform: translateX(3px); }
+    .mission-list li b {
+      color: var(--gold);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--gold-wash);
+      border: 1px solid var(--gold-edge);
+      flex: none;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    .val-card {
+      --vc: var(--mint-ink);
+      position: relative;
+      overflow: hidden;
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px 20px;
+      transition: transform .3s cubic-bezier(.2,.7,.2,1), border-color .3s, box-shadow .3s;
+    }
+    .val-card.t-gold { --vc: var(--gold); }
+    .val-card.t-cyan { --vc: var(--cyan); }
+    .val-card.t-violet { --vc: var(--violet); }
+    .val-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--vc), transparent 85%);
+    }
+    .val-card:hover {
+      transform: translateY(-4px);
+      border-color: color-mix(in srgb, var(--vc) 42%, var(--line));
+      box-shadow: var(--shadow);
+    }
+    .val-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .val-card span { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--vc); }
+    .val-card h4 { font-family: var(--font-display); font-size: 16px; color: var(--strong); }
+    .val-card p { margin-top: 8px; font-size: 13.5px; color: var(--body); line-height: 1.62; }
+
+    .role-table-wrap {
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow-x: auto;
+    }
+    table.corp-table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 680px; }
+    .corp-table th, .corp-table td {
+      padding: 14px 18px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    .corp-table th {
+      background: var(--panel);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 12.5px;
+      color: var(--strong);
+    }
+    .corp-table tr:last-child td { border-bottom: 0; }
+    .corp-table td strong { color: var(--strong); }
+    .tag-yes {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--wash);
+      color: var(--mint-ink);
+      border: 1px solid var(--edge);
+    }
+    .tag-no {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--bear-wash);
+      color: var(--bear);
+      border: 1px solid var(--bear-edge);
+    }
+
+    /* Interactive Equomatic Engine Stage (Adapted from Equomatic Main Design) */
+    .engine-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: 24px;
+      padding: 28px;
+      border-radius: 24px;
+      background: var(--card-bg);
+    }
+    .stage-copy { display: flex; flex-direction: column; gap: 14px; }
+    .stage-copy h3 { font-family: var(--font-display); font-size: 24px; color: var(--strong); line-height: 1.25; }
+    .stage-copy p { font-size: 14.5px; color: var(--body); line-height: 1.7; }
+    .stage-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+    .stage-chips span {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--strong);
+      background: var(--panel);
+      border: 1px solid var(--line);
+    }
+
+    .chart-stage {
+      position: relative;
+      min-height: 300px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: var(--viz-bg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .chart-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px 0;
+      gap: 10px;
+      z-index: 2;
+    }
+    .engines { display: flex; gap: 6px; flex-wrap: wrap; }
+    .eng-btn {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 8px;
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid var(--line);
+      cursor: pointer;
+      transition: all .25s;
+    }
+    .eng-btn.on {
+      color: var(--on-mint);
+      background: var(--mint);
+      border-color: var(--mint);
+      box-shadow: 0 0 16px rgba(0, 245, 155, 0.45);
+    }
+    .candle-wrap { position: relative; flex: 1; min-height: 220px; }
+    .candle-canvas {
+      position: absolute;
+      inset: 8px 12px 12px;
+      width: calc(100% - 24px);
+      height: calc(100% - 20px);
+      display: block;
+      cursor: crosshair;
+    }
+    .candle-tip {
+      position: absolute;
+      left: 14px;
+      top: 10px;
+      pointer-events: none;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: var(--card-bg);
+      border: 1px solid var(--edge);
+      color: var(--mint-ink);
+      display: none;
+    }
+
+    .engine-grid {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .engine-card {
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 22px;
+      transition: border-color .3s, transform .3s;
+    }
+    .engine-card:hover { border-color: var(--edge); transform: translateY(-3px); }
+    .engine-card h3 { font-family: var(--font-display); font-size: 17px; color: var(--strong); }
+    .engine-card p { margin-top: 8px; font-size: 13.5px; color: var(--body); line-height: 1.65; }
+
+    /* Pasal 5 & Risk Profiling */
+    .ea-disclosure-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .ea-card {
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px;
+    }
+    .ea-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .ea-card-head h3 { font-family: var(--font-display); font-size: 16.5px; color: var(--strong); }
+    .pasal-badge {
+      display: inline-flex;
+      align-self: flex-start;
+      width: fit-content;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--panel);
+      color: var(--mint-ink);
+      border: 1px solid var(--edge);
+      white-space: nowrap;
+    }
+    .ea-steps { display: grid; gap: 9px; font-size: 13.5px; color: var(--body); }
+    .ea-steps li { display: flex; gap: 9px; align-items: flex-start; }
+    .ea-steps li b { color: var(--mint-ink); font-family: var(--font-mono); font-size: 12px; margin-top: 2px; }
+    .ea-steps strong { color: var(--strong); }
+
+    .fee-banner {
+      margin-top: 20px;
+      padding: 22px 24px;
+      border-radius: 20px;
+      background: var(--wash);
+      border: 1px solid var(--edge);
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: 20px;
+      align-items: center;
+    }
+    .fee-banner h3 { font-family: var(--font-display); font-size: 17px; color: var(--strong); }
+    .fee-banner p { margin-top: 6px; font-size: 13.5px; color: var(--body); }
+    .fee-pills { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+    .fee-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--card-bg);
+      border: 1px solid var(--edge);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--mint-ink);
+    }
+
+    .risk-box {
+      margin-top: 24px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: 26px;
+      align-items: start;
+      box-shadow: var(--shadow);
+    }
+    .risk-tabs { margin-top: 18px; display: grid; gap: 10px; }
+    .risk-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 13px;
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-sans);
+      transition: border-color .2s, background .2s;
+    }
+    .risk-btn strong { font-size: 14.5px; color: var(--strong); }
+    .risk-btn span { font-size: 11.5px; font-weight: 700; color: var(--mint-ink); font-family: var(--font-mono); }
+    .risk-btn.active { border-color: var(--mint-ink); background: var(--wash); }
+    .risk-detail {
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .risk-detail h4 { font-family: var(--font-display); font-size: 19px; color: var(--strong); }
+    .risk-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .risk-meta div { padding: 10px 12px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); font-size: 13px; }
+    .risk-meta small { display: block; font-size: 11px; color: var(--muted); font-weight: 600; }
+    .risk-meta b { color: var(--strong); }
+    .risk-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--wash);
+      border: 1px solid var(--edge);
+      font-size: 13px;
+      color: var(--body);
+      cursor: pointer;
+    }
+    .risk-check input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--mint); flex: none; }
+    .risk-result {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--panel);
+      border: 1px solid var(--edge);
+      color: var(--strong);
+      font-size: 12.5px;
+      line-height: 1.6;
+    }
+    .risk-result.show { display: block; }
+
+    /* Legalitas & Pengurus */
+    .legal-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+    .doc-sheet {
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 26px;
+    }
+    .doc-sheet h3 { font-family: var(--font-display); color: var(--strong); margin-bottom: 14px; }
+    .doc-row {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line-soft);
+      font-size: 13.5px;
+    }
+    .doc-row:last-child { border-bottom: 0; }
+    .doc-row span { color: var(--muted); font-weight: 600; }
+    .doc-row strong { color: var(--strong); }
+
+    .roadmap-list { display: grid; gap: 12px; }
+    .road-item {
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+    .road-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .road-step { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--mint-ink); }
+    .road-status {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--gold-wash);
+      color: var(--gold);
+      border: 1px solid var(--gold-edge);
+    }
+    .road-item h4 { margin-top: 7px; font-family: var(--font-display); font-size: 15.5px; color: var(--strong); }
+    .road-item p { margin-top: 5px; font-size: 13.5px; color: var(--body); }
+
+    .gov-table-box {
+      margin-top: 22px;
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 24px;
+    }
+    .gov-table-box h3 { font-family: var(--font-display); color: var(--strong); margin-bottom: 14px; }
+
+    /* Dokumen Wajib (Equomatic File-Card Style with Top Bar + Watermark Glyph) */
+    .docs-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .legal-doc-card {
+      --hue: var(--mint-ink);
+      position: relative;
+      overflow: hidden;
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color .3s, transform .3s, box-shadow .3s;
+    }
+    .legal-doc-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--hue), transparent 80%);
+    }
+    .legal-doc-card.h-gold { --hue: var(--gold); }
+    .legal-doc-card.h-cyan { --hue: var(--cyan); }
+    .legal-doc-card.h-violet { --hue: var(--violet); }
+    .legal-doc-card:hover {
+      border-color: color-mix(in srgb, var(--hue) 45%, var(--line));
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+    .legal-doc-card h3 { font-family: var(--font-display); font-size: 16px; color: var(--strong); line-height: 1.3; }
+    .legal-doc-card p { font-size: 13px; color: var(--body); line-height: 1.55; flex: 1; }
+
+    /* WPA */
+    .wpa-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .wpa-box { border-radius: 22px; padding: 26px; border: 1px solid var(--line); background: var(--card-bg); }
+    .wpa-box.allow { border-color: var(--edge); }
+    .wpa-box.forbid { border-color: var(--bear-edge); }
+    .wpa-box h3 { font-family: var(--font-display); font-size: 18px; color: var(--strong); margin-bottom: 14px; }
+    .wpa-box ul { display: grid; gap: 11px; font-size: 14px; }
+    .wpa-box li { display: flex; gap: 10px; align-items: flex-start; }
+    .wpa-box.allow li b { color: var(--mint-ink); }
+    .wpa-box.forbid li b { color: var(--bear); }
+
+    .wpa-team { margin-top: 22px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .advisor-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
+    .advisor-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .advisor-id { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--mint-ink); }
+    .advisor-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--wash);
+      border: 1px solid var(--edge);
+      color: var(--mint-ink);
+    }
+    .advisor-card h4 { margin-top: 10px; font-family: var(--font-display); font-size: 16px; color: var(--strong); }
+    .advisor-role { margin-top: 4px; font-size: 12.5px; font-weight: 600; color: var(--gold); }
+    .advisor-card p { margin-top: 8px; font-size: 13px; color: var(--body); }
+
+    /* FAQ */
+    .faq-list { display: grid; gap: 12px; max-width: 880px; margin: 0 auto; }
+    .faq-item { background: var(--card-bg); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+    .faq-q {
+      width: 100%;
+      padding: 18px 22px;
+      background: transparent;
+      border: 0;
+      text-align: left;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--strong);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .faq-a { display: none; padding: 0 22px 18px; font-size: 14px; color: var(--body); line-height: 1.7; }
+    .faq-item.open .faq-a { display: block; }
+
+    /* Complaint & Disclosure */
+    .comp-grid { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 22px; }
+    .disclosure-box {
+      background: var(--gold-wash);
+      border: 1px solid var(--gold-edge);
+      border-radius: 22px;
+      padding: 26px;
+    }
+    .disclosure-box h3 { font-family: var(--font-display); font-size: 18px; color: var(--gold); }
+    .disclosure-box p { margin-top: 10px; font-size: 13.5px; line-height: 1.72; color: var(--strong); }
+    .contact-list { margin-top: 14px; display: grid; gap: 10px; }
+    .contact-row {
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+    }
+    .contact-row span { color: var(--muted); font-weight: 600; }
+    .contact-row strong { color: var(--strong); }
+
+    /* Modal Document Viewer */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(5, 8, 10, 0.72);
+      backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      max-width: 760px;
+      width: 100%;
+      max-height: 86vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .modal-head {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--card-bg);
+    }
+    .modal-head h3 { font-family: var(--font-display); font-size: 16.5px; color: var(--strong); }
+    .modal-body {
+      padding: 24px;
+      overflow-y: auto;
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--body);
+    }
+    .modal-body strong { color: var(--strong); }
+    .modal-body h4 { margin-top: 16px; font-family: var(--font-display); font-size: 15px; color: var(--strong); }
+    .modal-body ul { margin-top: 8px; padding-left: 18px; list-style: disc; }
+    .modal-foot {
+      padding: 14px 24px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      background: var(--card-bg);
+    }
+
+    /* Footer */
+    .site-foot {
+      margin-top: 92px;
+      border-top: 1px solid var(--line);
+      background: var(--panel);
+      padding: 48px 0 28px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.85fr) minmax(0, 0.85fr);
+      gap: 32px;
+      padding-bottom: 26px;
+      border-bottom: 1px solid var(--line);
+    }
+    .site-foot h4 { font-family: var(--font-display); font-size: 15px; font-weight: 700; color: var(--strong); margin-bottom: 10px; }
+    .site-foot p, .site-foot li { font-size: 13.5px; line-height: 1.7; color: var(--muted); }
+    .site-foot ul { display: grid; gap: 7px; }
+    .site-foot a:hover { color: var(--mint-ink); }
+    .footer-bottom {
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 1160px) {
+      .nav, .head-cta { display: none; }
+      .menu-btn { display: inline-flex; }
+      .hero-grid, .narrative-banner, .vm-grid, .engine-stage, .risk-box, .legal-grid, .comp-grid, .footer-grid, .fee-banner {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .fee-pills { justify-content: flex-start; }
+      .inst-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .values-grid, .docs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .engine-grid, .wpa-team { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .inst-row, .values-grid, .engine-grid, .ea-disclosure-grid, .docs-grid, .wpa-grid, .wpa-team, .trust-strip, .risk-meta, .doc-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-grid { padding: 44px 0 64px; }
+      .instruments { margin-top: -28px; }
+      .block { padding-top: 64px; }
+      .risk-box, .panel-card, .engine-stage { padding: 20px; }
+    }
+    @media print {
+      .tape, .site-head, .hero-canvas, .hero-actions, .risk-box, .modal-backdrop, .site-foot { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Equomatic-Style Ticker Tape -->
+  <div class="tape" aria-label="Ringkasan Tata Kelola Perusahaan">
+    <div class="tape-track">
+      <span class="tape-item"><i class="tri">▲</i><b>PT. ABEZUDA JAYA KAPITAL</b><span>Penasihat Berjangka &amp; Teknologi Kuantitatif</span></span>
+      <span class="tape-item"><i class="tri">▲</i><b>EQUOMATIC ENGINE</b><span>Konsensus 5-AI &amp; SMC Suite</span></span>
+      <span class="tape-item"><i class="tri">▲</i><b>PERBA 12/2022</b><span>Kendali Penuh Nasabah</span></span>
+      <span class="tape-item"><i class="tri">▲</i><b>NON-CUSTODIAL</b><span>Rekening Terpisah Pialang Berizin</span></span>
+      <span class="tape-item"><i class="tri">▲</i><b>KBLI 66173 / 66152</b><span>Advisori Perdagangan Berjangka</span></span>
+      <span class="tape-item"><i class="tri">▲</i><b>LAYANAN RESMI</b><span>0851 1131 9168 • abezuda@gmail.com</span></span>
+      <!-- Duplicate for seamless loop -->
+      <span class="tape-item"><i class="tri">▲</i><b>PT. ABEZUDA JAYA KAPITAL</b><span>Penasihat Berjangka &amp; Teknologi Kuantitatif</span></span>
+      <span class="tape-item"><i class="tri">▲</i><b>EQUOMATIC ENGINE</b><span>Konsensus 5-AI &amp; SMC Suite</span></span>
+      <span class="tape-item"><i class="tri">▲</i><b>PERBA 12/2022</b><span>Kendali Penuh Nasabah</span></span>
+      <span class="tape-item"><i class="tri">▲</i><b>NON-CUSTODIAL</b><span>Rekening Terpisah Pialang Berizin</span></span>
+      <span class="tape-item"><i class="tri">▲</i><b>KBLI 66173 / 66152</b><span>Advisori Perdagangan Berjangka</span></span>
+      <span class="tape-item"><i class="tri">▲</i><b>LAYANAN RESMI</b><span>0851 1131 9168 • abezuda@gmail.com</span></span>
+    </div>
+  </div>
+
+  <!-- Sticky Glass Header -->
+  <header class="site-head">
+    <div class="wrap head-row">
+      <a class="brand" href="#beranda" title="PT. ABEZUDA JAYA KAPITAL (Logo resmi menyusul)">
+        <img src="assets/logo-placeholder.svg" alt="Monogram PT. ABEZUDA JAYA KAPITAL" class="brand-logo">
+        <div class="brand-copy">
+          <span class="brand-name">PT. ABEZUDA JAYA KAPITAL</span>
+          <span class="brand-sub">Penasihat Berjangka &amp; Riset Kuantitatif</span>
+        </div>
+        <span class="live-dot" aria-hidden="true"></span>
+      </a>
+
+      <nav class="nav" aria-label="Navigasi Utama">
+        <a href="#tentang">Visi &amp; Misi</a>
+        <a href="#mesin-equomatic">Mesin Equomatic</a>
+        <a href="#kewajiban-ea">Pasal 5 EA</a>
+        <a href="#legalitas">Legalitas</a>
+        <a href="#wpa">WPA</a>
+        <a href="#pengaduan">Kontak</a>
+      </nav>
+
+      <div class="head-cta">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Ganti Tema Gelap atau Terang" title="Ganti Tema">☀</button>
+        <a class="btn ghost sm" href="#dokumen">Dokumen Legal</a>
+        <a class="btn primary sm" href="#risk-profiling">Profil Risiko</a>
+      </div>
+
+      <button class="menu-btn" type="button" id="mobileMenuBtn" aria-label="Buka Menu">☰</button>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#tentang">Tentang, Visi &amp; Misi Perusahaan</a>
+      <a href="#mesin-equomatic">Teknologi Inti: Mesin Equomatic</a>
+      <a href="#kewajiban-ea">Kewajiban Sistem EA (Pasal 5 Perba 12/2022)</a>
+      <a href="#legalitas">Legalitas, Pengurus &amp; Roadmap Izin</a>
+      <a href="#dokumen">Dokumen Wajib Pengajuan &amp; APU-PPT</a>
+      <a href="#wpa">Koridor &amp; Direktori WPA</a>
+      <a href="#pengaduan">Layanan Pengaduan &amp; Pengungkapan Risiko</a>
+      <div class="drawer-cta">
+        <button class="btn ghost sm" id="mobileThemeToggle" type="button">Ganti Tema</button>
+        <a class="btn ghost sm" href="#dokumen">Dokumen Legal</a>
+        <a class="btn primary sm" href="#risk-profiling">Profil Risiko</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Hero with Animated Equomatic Candlestick Canvas Background -->
+    <section class="hero" id="beranda">
+      <canvas id="heroChartCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-veil" aria-hidden="true"></div>
+      <div class="wrap hero-grid">
+        <div>
+          <span class="badge">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span class="shiny-text">PT. ABEZUDA JAYA KAPITAL • KBLI 66173 / 66152 • PERBA NO. 12/2022</span>
+          </span>
+          <h1>
+            Penasihat Berjangka &amp;
+            <span class="grad" id="heroDecrypt" data-text="Arsitektur Kuantitatif Equomatic">Arsitektur Kuantitatif Equomatic</span>
+          </h1>
+          <p class="hero-lede">
+            <strong>PT. ABEZUDA JAYA KAPITAL</strong> menghadirkan standar tata kelola Penasihat Berjangka yang objektif, transparan, dan akuntabel. Mengintegrasikan kecerdasan mesin analisis <strong>Equomatic Quantitative Engine</strong> di bawah supervisi Wakil Penasihat Berjangka (WPA), seluruh keputusan transaksi tetap berada sepenuhnya dalam kendali nasabah.
+          </p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#tentang">Visi, Misi &amp; Profil PT</a>
+            <a class="btn ghost" href="#mesin-equomatic">Eksplorasi Mesin Equomatic</a>
+          </div>
+          <div class="trust-strip">
+            <div class="trust-item"><span class="trust-ic">✓</span>Entitas PT Khusus Penasihat Berjangka</div>
+            <div class="trust-item"><span class="trust-ic">✓</span>Teknologi Inti Equomatic 5-AI Council</div>
+            <div class="trust-item"><span class="trust-ic">✓</span>100% Non-Custodial (Tanpa Titip Dana)</div>
+            <div class="trust-item"><span class="trust-ic">✓</span>Fee Jasa Tetap (Tanpa Profit Sharing)</div>
+          </div>
+        </div>
+
+        <aside class="beam-shell tilt" data-tilt-max="3" aria-label="Simulasi 3D 5-AI Council Equomatic">
+          <div class="stage-floor-hero">
+            <div class="floor">
+              <div id="floorGlHost" class="floor-gl" aria-label="Simulasi 3D 5-AI Council Equomatic. Geser untuk memutar." role="img"></div>
+              <div id="floorLabels" class="floor-labels" aria-hidden="true"></div>
+              <div class="floor-hud floor-hud-tl"><i class="live"></i>LIVE · 5-AI COUNCIL</div>
+              <div class="floor-hud floor-hud-tr">NODE #42 · 2ms</div>
+              <div class="floor-hud floor-hud-b">
+                <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M8 7l-4 5 4 5M16 7l4 5-4 5" /></svg>
+                Drag to rotate
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Overlapping Equomatic-Style Instrument Bar -->
+    <section class="instruments" aria-label="Indikator Tata Kelola & Teknologi">
+      <div class="wrap">
+        <div class="inst-row">
+          <div class="inst">
+            <span class="inst-k">MESIN EVALUASI</span>
+            <div class="inst-v">5-AI Council</div>
+            <span class="inst-sub">Validasi silang multi-model</span>
+          </div>
+          <div class="inst">
+            <span class="inst-k">TARGET R:R ANALISIS</span>
+            <div class="inst-v">1 : 2.4</div>
+            <div class="rr-bar" aria-hidden="true"><span class="rr-r">1</span><span class="rr-w">2.4</span></div>
+          </div>
+          <div class="inst gold">
+            <span class="inst-k">KENDALI EKSEKUSI</span>
+            <div class="inst-v">100% Klien</div>
+            <span class="inst-sub">Start / Pause / Stop mandiri</span>
+          </div>
+          <div class="inst">
+            <span class="inst-k">PENGHIMPUNAN DANA</span>
+            <div class="inst-v">Rp 0</div>
+            <span class="inst-sub">Non-Custodial (Segregated)</span>
+          </div>
+          <div class="inst cyan">
+            <span class="inst-k">INFRASTRUKTUR CLOUD</span>
+            <div class="inst-v">Node SG #42</div>
+            <div class="ping-bars" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Tentang Perusahaan, Narasi, Visi, Misi & Nilai Inti -->
+    <section class="block" id="tentang">
+      <div class="wrap">
+        <div class="sec-head sec-head-rule" data-reveal>
+          <span class="eyebrow">Profil, Visi &amp; Misi Perusahaan</span>
+          <h2 class="sec-title">Latar Belakang, Visi Kelembagaan &amp; Misi Strategis</h2>
+          <span class="sec-rule" aria-hidden="true"></span>
+          <p class="sec-desc">
+            <strong>PT. ABEZUDA JAYA KAPITAL</strong> dibentuk untuk menjawab kebutuhan pelaku pasar terhadap layanan riset perdagangan berjangka komoditi yang disiplin, transparan, dan terlepas dari praktik penggalangan dana ilegal maupun janji keuntungan pasti.
+          </p>
+        </div>
+
+        <div class="narrative-banner tilt" data-tilt-max="1.5" data-reveal>
+          <div class="narrative-copy">
+            <span class="tag">FILOSOFI PENDIRIAN</span>
+            <h3>Narasi &amp; Latar Belakang PT. ABEZUDA JAYA KAPITAL</h3>
+            <p>
+              Pertumbuhan minat masyarakat terhadap perdagangan emas (XAUUSD) dan kontrak berjangka sering kali tidak diimbangi pemahaman manajemen risiko yang memadai. Banyaknya penyedia sinyal dan perangkat otomatisasi tak berizin justru menimbulkan keraguan karena beroperasi tertutup tanpa akuntabilitas hukum.
+            </p>
+            <p>
+              <strong>PT. ABEZUDA JAYA KAPITAL</strong> hadir memisahkan secara tegas antara <strong>fungsi pemberian nasihat &amp; riset</strong>, <strong>perangkat bantu analisis (mesin Equomatic)</strong>, dan <strong>penyimpanan dana serta eksekusi di Pialang Berjangka berizin</strong>—di bawah supervisi Wakil Penasihat Berjangka (WPA) dan kendali penuh pemilik akun.
+            </p>
+          </div>
+
+          <div class="narrative-pillars">
+            <div class="np-item">
+              <span class="np-ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="ic"><path d="M12 3v18M5 7h14M5 7l-3 7a4 3 0 0 0 6 0zM19 7l-3 7a4 3 0 0 0 6 0z"/></svg>
+              </span>
+              <div>
+                <small>PILAR 01 · PEMISAHAN FUNGSI</small>
+                <h4>Fokus Murni Penasihat &amp; Riset</h4>
+                <p>PT menyampaikan analisis objektif dan edukasi risiko, tanpa bertindak sebagai pialang atau pengelola dana.</p>
+              </div>
+            </div>
+            <div class="np-item tone-gold">
+              <span class="np-ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="ic"><rect x="6" y="6" width="12" height="12" rx="2.5"/><path d="M9 2.5v3M15 2.5v3M9 18.5v3M15 18.5v3M2.5 9h3M2.5 15h3M18.5 9h3M18.5 15h3"/></svg>
+              </span>
+              <div>
+                <small>PILAR 02 · MESIN EQUOMATIC</small>
+                <h4>Otomasi Disupervisi &amp; Terukur</h4>
+                <p>Parameter analisis Equomatic diselaraskan dengan profil risiko nasabah dan dilengkapi pembatas drawdown.</p>
+              </div>
+            </div>
+            <div class="np-item tone-cyan">
+              <span class="np-ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="ic"><path d="M12 2.5l8 3v6c0 5-3.4 9.3-8 10.9-4.6-1.6-8-5.9-8-10.9v-6l8-3z"/></svg>
+              </span>
+              <div>
+                <small>PILAR 03 · KEDAULATAN NASABAH</small>
+                <h4>Dana Aman di Rekening Terpisah</h4>
+                <p>Dana 100% tersimpan di Pialang Berjangka berizin pilihan nasabah dengan kontrol Start/Pause/Stop penuh.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="vm-grid" data-reveal>
+          <article class="panel-card visi-accent">
+            <div class="card-glyph-bg" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="ic"><circle cx="12" cy="12" r="9"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M15.5 8.5l-2 5-5 2 2-5z"/></svg>
+            </div>
+            <div class="panel-head-row">
+              <span class="m-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="ic"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg>
+              </span>
+              <span class="tag">VISI PERUSAHAAN</span>
+            </div>
+            <h3>Menjadi Perusahaan Penasihat Berjangka Berbasis Teknologi Kuantitatif yang Paling Dipercaya, Transparan, dan Patuh Regulasi di Indonesia.</h3>
+            <p>Membangun ekosistem konsultasi dan riset perdagangan berjangka komoditi yang mengutamakan integritas analisis, edukasi risiko yang jujur, serta perlindungan hak nasabah di bawah koridor pengawasan Bappebti.</p>
+            <div class="visi-points">
+              <div class="visi-point"><b>✓</b><span>Standar keterbukaan informasi sesuai Perba No. 6/2020 &amp; No. 12/2022</span></div>
+              <div class="visi-point"><b>✓</b><span>Bebas janji keuntungan pasti &amp; bebas penghimpunan dana masyarakat</span></div>
+            </div>
+          </article>
+
+          <article class="panel-card misi-accent">
+            <div class="card-glyph-bg" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="ic"><path d="M12 2.5l8 3v6c0 5-3.4 9.3-8 10.9-4.6-1.6-8-5.9-8-10.9v-6l8-3z"/></svg>
+            </div>
+            <div class="panel-head-row">
+              <span class="m-icon gold" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="ic"><path d="M6 2.5h8l4 4v15H6zM14 2.5v4h4M9 12h6M9 16h6"/></svg>
+              </span>
+              <span class="tag gold">MISI PERUSAHAAN</span>
+            </div>
+            <h3>Empat Komitmen Operasional PT. ABEZUDA JAYA KAPITAL</h3>
+            <ul class="mission-list">
+              <li><b>01</b><span>Menyelenggarakan riset pasar dan rekomendasi transaksi terstruktur melalui Wakil Penasihat Berjangka (WPA) yang kompeten dan bersertifikat.</span></li>
+              <li><b>02</b><span>Mengoperasikan mesin kuantitatif <strong>Equomatic</strong> sebagai perangkat bantu analisis dan Expert Advisor sesuai Peraturan Bappebti No. 12 Tahun 2022 dengan kendali mutlak di tangan nasabah.</span></li>
+              <li><b>03</b><span>Mengedukasi masyarakat mengenai manajemen modal, risiko leverage, dan penyusunan trading plan tanpa pernah menjanjikan keuntungan pasti.</span></li>
+              <li><b>04</b><span>Menjaga tata kelola bebas konflik kepentingan: tanpa titip dana (non-custodial), tanpa skema profit sharing, dan tanpa pemasaran berjenjang (anti-MLM).</span></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="values-grid" data-reveal>
+          <div class="val-card">
+            <div class="val-top">
+              <span>NILAI 01</span>
+              <span class="m-icon" style="width:34px;height:34px;border-radius:10px;" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="ic"><path d="M12 2.5l8 3v6c0 5-3.4 9.3-8 10.9-4.6-1.6-8-5.9-8-10.9v-6l8-3z"/></svg>
+              </span>
+            </div>
+            <h4>Integritas Regulasi</h4>
+            <p>Menempatkan UU PBK, aturan Bappebti, dan kode etik profesi WPA sebagai pijakan utama setiap kebijakan perusahaan.</p>
+          </div>
+          <div class="val-card t-cyan">
+            <div class="val-top">
+              <span>NILAI 02</span>
+              <span class="m-icon cyan" style="width:34px;height:34px;border-radius:10px;" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="ic"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+              </span>
+            </div>
+            <h4>Transparansi Sistem</h4>
+            <p>Menjelaskan logika strategi, batasan algoritma, serta skenario risiko secara terbuka—bukan sistem kotak hitam.</p>
+          </div>
+          <div class="val-card t-gold">
+            <div class="val-top">
+              <span>NILAI 03</span>
+              <span class="m-icon gold" style="width:34px;height:34px;border-radius:10px;" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="ic"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.2"/><circle cx="15" cy="17" r="2.2"/></svg>
+              </span>
+            </div>
+            <h4>Disiplin Proteksi Risiko</h4>
+            <p>Mewajibkan pencocokan profil risiko nasabah, penggunaan Stop Loss, dan guardrail drawdown di setiap konfigurasi.</p>
+          </div>
+          <div class="val-card t-violet">
+            <div class="val-top">
+              <span>NILAI 04</span>
+              <span class="m-icon violet" style="width:34px;height:34px;border-radius:10px;" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="ic"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3"/></svg>
+              </span>
+            </div>
+            <h4>Kedaulatan Nasabah</h4>
+            <p>Dana 100% tersimpan di rekening terpisah pialang resmi; hak mengaktifkan atau menghentikan sistem sepenuhnya milik nasabah.</p>
+          </div>
+        </div>
+
+        <div class="role-table-wrap">
+          <table class="corp-table">
+            <thead>
+              <tr>
+                <th>Aspek Operasional &amp; Hukum</th>
+                <th>PT. ABEZUDA JAYA KAPITAL (Penasihat Berjangka)</th>
+                <th>Pialang Berjangka (Broker Resmi Bappebti)</th>
+                <th>Entitas Tak Berizin / Skema Ilegal</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Kewenangan Usaha</strong></td>
+                <td>Riset pasar, edukasi, nasihat WPA, &amp; penyediaan perangkat bantu EA Equomatic sesuai Perjanjian Jasa.</td>
+                <td>Menampung margin di rekening terpisah &amp; meneruskan amanat transaksi ke Bursa (BBJ/BKDI).</td>
+                <td>Menghimpun dana titipan atau menjual robot trading tanpa pengawasan Bappebti.</td>
+              </tr>
+              <tr>
+                <td><strong>Menerima Deposit Modal Trading?</strong></td>
+                <td><span class="tag-no">TIDAK PERNAH</span></td>
+                <td><span class="tag-yes">YA (Segregated Account)</span></td>
+                <td><span class="tag-no">DILARANG / ILEGAL</span></td>
+              </tr>
+              <tr>
+                <td><strong>Sumber Pendapatan Sah</strong></td>
+                <td>Biaya langganan/jasa konsultasi tetap (<em>fee-based</em>) dengan faktur resmi PT.</td>
+                <td>Komisi transaksi / spread sesuai aturan bursa.</td>
+                <td>Skema bagi hasil (<em>profit sharing</em>) atau rekrutmen MLM.</td>
+              </tr>
+              <tr>
+                <td><strong>Menjanjikan Keuntungan Pasti?</strong></td>
+                <td><span class="tag-no">DILARANG KERAS</span></td>
+                <td><span class="tag-no">DILARANG KERAS</span></td>
+                <td>Sering menjanjikan profit tetap atau bebas rugi.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Inti Mesin & Teknologi: EQUOMATIC Quantitative Engine (Interactive Stage) -->
+    <section class="block" id="mesin-equomatic">
+      <div class="wrap">
+        <div class="sec-head center">
+          <span class="eyebrow">Arsitektur Teknologi Inti</span>
+          <h2 class="sec-title">Ditenagai Mesin Kuantitatif EQUOMATIC</h2>
+          <p class="sec-desc">
+            Seluruh riset pasar, penyaringan sinyal, dan disiplin batas risiko di bawah naungan <strong>PT. ABEZUDA JAYA KAPITAL</strong> digerakkan oleh <strong>EQUOMATIC Quantitative Engine</strong> yang dirancang selaras dengan standar transparansi Perba No. 12 Tahun 2022.
+          </p>
+        </div>
+
+        <div class="beam-shell tilt" data-tilt-max="2" data-reveal>
+          <div class="engine-stage">
+            <div class="stage-copy">
+              <span class="tag">SIMULASI VISUAL MESIN EQUOMATIC</span>
+              <h3 id="engTitle">V6 Balanced Council — Multi-AI Consensus</h3>
+              <p id="engDesc">
+                Lima model kecerdasan buatan mengevaluasi struktur pasar secara paralel dengan lapisan <strong>Anti-FOMO Veto</strong> untuk menghasilkan parameter Entry, Stop Loss, dan Take Profit yang disiplin tanpa emosi manusia.
+              </p>
+              <div class="stage-chips">
+                <span>5-AI Consensus</span>
+                <span>Anti-FOMO Veto</span>
+                <span>Stop Loss Wajib</span>
+                <span>Non-Custodial MT5 Bridge</span>
+              </div>
+              <div style="margin-top:auto; padding-top:8px;">
+                <a class="btn primary" href="#risk-profiling">Cocokkan Mesin dengan Profil Risiko Anda</a>
+              </div>
+            </div>
+
+            <div class="chart-stage">
+              <div class="chart-bar">
+                <div class="engines" role="tablist" aria-label="Pilih Modul Strategi Equomatic">
+                  <button type="button" class="eng-btn on" data-eng="v6">V6 COUNCIL</button>
+                  <button type="button" class="eng-btn" data-eng="v7">V7 SMC</button>
+                  <button type="button" class="eng-btn" data-eng="v8">V8 QUANTUM</button>
+                </div>
+                <span class="mono-label">XAUUSD · VISUALISASI ALGORITMA</span>
+              </div>
+              <div class="candle-wrap">
+                <canvas id="engineCandleCanvas" class="candle-canvas"></canvas>
+                <div id="candleTip" class="candle-tip"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="engine-grid">
+          <article class="engine-card">
+            <span class="tag">01 · KONSENSUS 5-AI</span>
+            <h3>Evaluasi Silang Multi-Model</h3>
+            <p>Setiap sinyal pasar diuji lintas 5 model analitik untuk meminimalkan kesalahan pembacaan arah tunggal dan menghasilkan rasional teknikal yang terukur.</p>
+          </article>
+          <article class="engine-card">
+            <span class="tag">02 · ANTI-FOMO VETO</span>
+            <h3>Filter Struktur &amp; Berita Makro</h3>
+            <p>Menahan pembukaan posisi apabila struktur likuiditas tidak memenuhi syarat, spread melebar ekstrem, atau berdekatan dengan rilis data makro berisiko tinggi.</p>
+          </article>
+          <article class="engine-card">
+            <span class="tag gold">03 · DRAWDOWN GUARDRAIL</span>
+            <h3>Pembatas Risiko Otomatis</h3>
+            <p>Memutus aktivitas eksekusi secara otomatis apabila batas penurunan ekuitas yang ditetapkan nasabah tercapai—menjaga disiplin modal sesuai profil risiko.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Kewajiban Sistem EA (Pasal 5 Perba 12/2022), Fee Model & Risk Profiling -->
+    <section class="block" id="kewajiban-ea">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">Kepatuhan Peraturan Bappebti No. 12 Tahun 2022</span>
+          <h2 class="sec-title">Keterbukaan Sistem EA (Pasal 5), Skema Biaya &amp; Risk Profiling</h2>
+          <p class="sec-desc">
+            Memenuhi kewajiban keterbukaan informasi penyelenggaraan nasihat berbasis teknologi informasi (<em>Expert Advisor</em>) secara jelas, terstruktur, dan dapat diaudit.
+          </p>
+        </div>
+
+        <div class="ea-disclosure-grid">
+          <article class="ea-card">
+            <div class="ea-card-head">
+              <h3>1. Tata Cara Penggunaan Expert Advisor</h3>
+              <span class="pasal-badge">Pasal 5 (6) huruf a</span>
+            </div>
+            <ol class="ea-steps">
+              <li><b>01.</b><span>Nasabah menyelesaikan verifikasi identitas (KYC/APU-PPT) serta menyetujui Perjanjian Jasa &amp; Dokumen Pemberitahuan Risiko.</span></li>
+              <li><b>02.</b><span>Nasabah melengkapi uji kesesuaian pengetahuan teknologi, tujuan transaksi, dan profil risiko keuangan.</span></li>
+              <li><b>03.</b><span>Sistem mencocokkan preset mesin Equomatic (Konservatif, Moderat, atau Agresif Terukur) dengan profil nasabah.</span></li>
+              <li><b>04.</b><span>Nasabah menghubungkan akun MT5 pribadi di pialang berizin (khusus izin order, tanpa hak deposit/withdrawal).</span></li>
+              <li><b>05.</b><span>Nasabah memegang kendali mutlak untuk Start, Pause, menyesuaikan batas risiko, atau menutup posisi kapan saja.</span></li>
+            </ol>
+          </article>
+
+          <article class="ea-card">
+            <div class="ea-card-head">
+              <h3>2. Penjelasan Algoritma, Strategi &amp; Batasan</h3>
+              <span class="pasal-badge">Pasal 5 (6) huruf b</span>
+            </div>
+            <ul class="ea-steps">
+              <li><b>•</b><span><strong>Logika Strategi:</strong> Gabungan analisis struktur tren multi-timeframe, identifikasi zona likuiditas/SMC, rasio harmonik volatilitas, dan konfirmasi konsensus 5-AI.</span></li>
+              <li><b>•</b><span><strong>Instrumen &amp; Manajemen Risiko:</strong> Fokus utama pada XAUUSD &amp; mata uang utama dengan Stop Loss wajib dan batas eksposur maksimum per transaksi.</span></li>
+              <li><b>•</b><span><strong>Keterbatasan Sistem:</strong> Algoritma tidak menjamin profit dan tetap terdampak gap pasar, lonjakan spread ekstrem, maupun slippage eksekusi di broker.</span></li>
+            </ul>
+          </article>
+
+          <article class="ea-card">
+            <div class="ea-card-head">
+              <h3>3. Periode Waktu Efektif Penggunaan EA</h3>
+              <span class="pasal-badge">Pasal 5 (6) huruf c</span>
+            </div>
+            <ul class="ea-steps">
+              <li><b>•</b><span><strong>Masa Berlaku Lisensi:</strong> Periode efektif berlangganan 30, 90, atau 180 hari sesuai paket jasa yang disepakati secara tertulis.</span></li>
+              <li><b>•</b><span><strong>Jam Operasional Pasar:</strong> Berjalan mengikuti jam sesi perdagangan aktif (Senin–Jumat) dan mendukung jeda otomatis menjelang penutupan akhir pekan.</span></li>
+              <li><b>•</b><span><strong>Hak Pemutusan Sepihak Nasabah:</strong> Nasabah bebas memutus koneksi EA dari akun MT5 kapan pun tanpa penguncian dana modal.</span></li>
+            </ul>
+          </article>
+
+          <article class="ea-card">
+            <div class="ea-card-head">
+              <h3>4. Layanan Purna Jual (After-Sales Service)</h3>
+              <span class="pasal-badge">Pasal 5 (6) huruf d</span>
+            </div>
+            <ul class="ea-steps">
+              <li><b>•</b><span><strong>Dukungan Teknis Berkelanjutan:</strong> Bantuan konfigurasi awal, kestabilan koneksi MT5 bridge, dan pembaruan dokumentasi sistem.</span></li>
+              <li><b>•</b><span><strong>Saluran &amp; Jam Layanan:</strong> Telepon/WhatsApp <strong>0851 1131 9168</strong> &amp; email <strong>abezuda@gmail.com</strong> (Senin–Jumat, 09.00–17.00 WIB).</span></li>
+              <li><b>•</b><span><strong>SLA Penanganan:</strong> Tanggapan awal maksimal 1×24 jam hari kerja disertai pencatatan tiket gangguan teknis dan pengaduan nasabah.</span></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="fee-banner">
+          <div>
+            <h3>Model Imbalan Jasa Sah: Biaya Langganan Tetap (Fee-Based)</h3>
+            <p>PT. ABEZUDA JAYA KAPITAL hanya mengenakan biaya jasa konsultasi, riset, dan lisensi perangkat lunak Equomatic secara transparan. Perusahaan <strong>tidak menerapkan profit sharing</strong>, tidak memotong saldo trading, dan tidak memakai skema MLM.</p>
+          </div>
+          <div class="fee-pills">
+            <span class="fee-pill">✓ Fee Langganan Tetap</span>
+            <span class="fee-pill">✕ Tanpa Profit Sharing</span>
+            <span class="fee-pill">✕ Tanpa Titip Dana</span>
+          </div>
+        </div>
+
+        <!-- Risk Profiling Interactive -->
+        <div class="risk-box" id="risk-profiling">
+          <div>
+            <span class="eyebrow">Pencocokan Nasabah — Pasal 5 Ayat (1) Perba 12/2022</span>
+            <h2 class="sec-title">Uji Profil Risiko &amp; Parameter Mesin Equomatic</h2>
+            <p class="sec-desc">
+              Setiap konfigurasi Expert Advisor wajib diselaraskan dengan pengetahuan teknologi, tujuan transaksi, dan kemampuan keuangan nasabah. Pilih profil risiko Anda untuk melihat kecocokan parameter:
+            </p>
+            <div class="risk-tabs" role="tablist" aria-label="Pilih Profil Risiko">
+              <button type="button" class="risk-btn" data-risk="conservative" role="tab" aria-selected="false">
+                <strong>Konservatif (Preservasi Modal)</strong>
+                <span>Batas DD 15–20%</span>
+              </button>
+              <button type="button" class="risk-btn active" data-risk="moderate" role="tab" aria-selected="true">
+                <strong>Moderat (Seimbang — Umum)</strong>
+                <span>Batas DD 25–35%</span>
+              </button>
+              <button type="button" class="risk-btn" data-risk="aggressive" role="tab" aria-selected="false">
+                <strong>Agresif Terukur (Berpengalaman)</strong>
+                <span>Batas Keras 50%</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="risk-detail">
+            <span class="eyebrow">PARAMETER MESIN YANG DISARANKAN</span>
+            <h4 id="rpTitle">Preset: Equomatic V6 + V7 Balanced (Moderat)</h4>
+            <div class="risk-meta">
+              <div><small>Batas Guardrail Drawdown</small><b id="rpDd">25% – 35% Ekuitas</b></div>
+              <div><small>Kalibrasi Lot Maksimum</small><b id="rpLot">Dinamis (R:R 1 : 2.4)</b></div>
+            </div>
+            <p id="rpDesc" style="font-size:14px; color:var(--body);">
+              Menyeimbangkan frekuensi peluang harian pada sesi London &amp; New York dengan pembatasan risiko otomatis berbasis Stop Loss wajib.
+            </p>
+            <label class="risk-check">
+              <input type="checkbox" id="rpAck">
+              <span>Saya memahami perdagangan berjangka memiliki risiko kerugian tinggi, kinerja historis bukan jaminan profit, dan kendali transaksi sepenuhnya berada pada akun pialang pribadi saya.</span>
+            </label>
+            <div>
+              <button type="button" id="rpCta" class="btn primary btn-disabled" aria-disabled="true">
+                Simpan Simulasi Kecocokan Profil
+              </button>
+            </div>
+            <div class="risk-result" id="rpResult" role="status"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Legalitas, Pengurus & Roadmap -->
+    <section class="block" id="legalitas">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">Legalitas &amp; Struktur Organisasi</span>
+          <h2 class="sec-title">Identitas PT. ABEZUDA JAYA KAPITAL, Pengurus &amp; Tahapan Izin</h2>
+          <p class="sec-desc">
+            Seluruh data administratif badan hukum disiapkan sesuai persyaratan sistem OSS-RBA dan perizinan elektronik Penasihat Berjangka Bappebti.
+          </p>
+        </div>
+
+        <div class="legal-grid">
+          <div class="doc-sheet">
+            <h3>Lembar Identitas Badan Usaha</h3>
+            <div class="doc-row"><span>Nama Badan Hukum</span><strong>PT. ABEZUDA JAYA KAPITAL</strong></div>
+            <div class="doc-row"><span>Nomor Pokok Wajib Pajak (NPWP)</span><strong>1000000012288016</strong></div>
+            <div class="doc-row"><span>Status Penanaman Modal</span><strong>PMDN (Penanaman Modal Dalam Negeri)</strong></div>
+            <div class="doc-row"><span>Alamat Kantor Resmi</span><strong>JL. WIJAYA KUSUMA 1 NO. 1, Desa/Kelurahan Munggut, Kec. Wungu, Kab. Madiun, Provinsi Jawa Timur, Kode Pos: 61381</strong></div>
+            <div class="doc-row"><span>Telepon / WhatsApp Resmi</span><strong>0851 1131 9168</strong></div>
+            <div class="doc-row"><span>Email Korespondensi</span><strong>abezuda@gmail.com</strong></div>
+            <div class="doc-row"><span>KBLI &amp; Tingkat Risiko</span><strong>66173 / 66152 — Advisori PBK (Risiko Tinggi)</strong></div>
+            <div class="doc-row"><span>Akta &amp; SK Kemenkumham</span><strong>[No. Akta Notaris &amp; SK AHU — Tahap Pengesahan]</strong></div>
+            <div class="doc-row"><span>Modal Tambahan EA (Perba 12/2022)</span><strong>Persiapan Tambahan Modal Disetor Min. Rp 1.000.000.000</strong></div>
+            <div class="doc-row"><span>Direktori Verifikasi Bappebti</span><strong><a href="https://bappebti.go.id/penasihat_berjangka" target="_blank" rel="noopener noreferrer" style="color:var(--mint-ink); text-decoration:underline;">bappebti.go.id/penasihat_berjangka ↗</a></strong></div>
+          </div>
+
+          <div class="roadmap-list">
+            <div class="road-item">
+              <div class="road-top">
+                <span class="road-step">TAHAP 01</span>
+                <span class="road-status">LEGALITAS PT</span>
+              </div>
+              <h4>Akta PT, KBLI 66173/66152, NPWP &amp; Kantor Fisik</h4>
+              <p>Pengesahan Akta Pendirian PT. ABEZUDA JAYA KAPITAL dengan maksud &amp; tujuan khusus Penasihat Berjangka, NIB OSS, alamat kantor siap inspeksi, dan PSE Komdigi.</p>
+            </div>
+            <div class="road-item">
+              <div class="road-top">
+                <span class="road-step">TAHAP 02</span>
+                <span class="road-status">SERTIFIKASI &amp; MODAL</span>
+              </div>
+              <h4>Sertifikasi WPA &amp; Kecukupan Permodalan</h4>
+              <p>Kelulusan ujian profesi Wakil Penasihat Berjangka (WPA) Bappebti serta penyiapan modal disetor termasuk tambahan modal EA min. Rp 1 Miliar.</p>
+            </div>
+            <div class="road-item">
+              <div class="road-top">
+                <span class="road-step">TAHAP 03</span>
+                <span class="road-status">PERIZINAN SI-PNB</span>
+              </div>
+              <h4>Permohonan Izin Usaha &amp; Fit and Proper Test</h4>
+              <p>Pengajuan Rencana Kegiatan Usaha, SOP pengawasan internal, kebijakan APU-PPT, dan 3 dokumen wajib nasabah ke portal PBK Bappebti serta uji kepatutan Direksi/Komisaris.</p>
+            </div>
+            <div class="road-item">
+              <div class="road-top">
+                <span class="road-step">TAHAP 04</span>
+                <span class="road-status">PERSETUJUAN EA</span>
+              </div>
+              <h4>Verifikasi Bursa Berjangka &amp; Persetujuan SP-PBEA</h4>
+              <p>Pemeriksaan fitur sistem mesin Equomatic, rekam jejak pengujian historis, dan keterbukaan Pasal 5 Perba 12/2022 melalui Bursa Berjangka untuk persetujuan Kepala Bappebti.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="gov-table-box">
+          <h3>Struktur Pengurus &amp; Penanggung Jawab Kepatuhan (Syarat Fit &amp; Proper Test)</h3>
+          <div style="overflow-x:auto;">
+            <table class="corp-table" style="min-width:620px;">
+              <thead>
+                <tr>
+                  <th>Jabatan Struktur PT</th>
+                  <th>Nama Lengkap (Sesuai Akta PT)</th>
+                  <th>Fungsi Pengawasan &amp; Tanggung Jawab</th>
+                  <th>Kesiapan Regulasi Bappebti</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Direktur Utama</strong></td>
+                  <td>[Nama Direktur Utama — Sesuai Akta PT]</td>
+                  <td>Penanggung jawab operasional usaha, rencana bisnis, dan tata kelola perusahaan.</td>
+                  <td>Uji Kepatutan &amp; Kelayakan Bappebti</td>
+                </tr>
+                <tr>
+                  <td><strong>Direktur Kepatuhan / Pengawasan Internal</strong></td>
+                  <td>[Nama Direktur Kepatuhan — Sesuai Akta PT]</td>
+                  <td>Pengawasan SOP internal, penerapan APU-PPT, dan audit kepatuhan layanan.</td>
+                  <td>Uji Kepatutan &amp; Kelayakan Bappebti</td>
+                </tr>
+                <tr>
+                  <td><strong>Komisaris</strong></td>
+                  <td>[Nama Komisaris — Sesuai Akta PT]</td>
+                  <td>Fungsi pengawasan kebijakan direksi dan kecukupan permodalan perusahaan.</td>
+                  <td>Uji Kepatutan &amp; Kelayakan Bappebti</td>
+                </tr>
+                <tr>
+                  <td><strong>Wakil Penasihat Berjangka (WPA)</strong></td>
+                  <td>[Min. 1 Tenaga Ahli WPA Penuh Waktu]</td>
+                  <td>Penyampaian riset, analisis, edukasi, dan pendampingan parameter mesin Equomatic.</td>
+                  <td>Sertifikasi Profesi WPA Bappebti</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 3 Dokumen Wajib Pengajuan + APU-PPT -->
+    <section class="block" id="dokumen">
+      <div class="wrap">
+        <div class="sec-head center">
+          <span class="eyebrow">Arsip Dokumen Kepatuhan</span>
+          <h2 class="sec-title">Dokumen Wajib PT. ABEZUDA JAYA KAPITAL</h2>
+          <p class="sec-desc">
+            Format dokumen hukum dan kebijakan kepatuhan yang disediakan secara terbuka sebagai syarat layanan Penasihat Berjangka &amp; Expert Advisor:
+          </p>
+        </div>
+
+        <div class="docs-grid" data-reveal>
+          <article class="legal-doc-card">
+            <span class="pasal-badge">DOKUMEN 01</span>
+            <h3>Dokumen Keterangan Perusahaan</h3>
+            <p>Profil lengkap PT. ABEZUDA JAYA KAPITAL, susunan Direksi/Komisaris, daftar WPA, teknologi mesin Equomatic, dan ruang lingkup jasa.</p>
+            <button type="button" class="btn ghost sm" data-doc="company">Baca Pratinjau Dokumen</button>
+          </article>
+
+          <article class="legal-doc-card h-cyan">
+            <span class="pasal-badge">DOKUMEN 02</span>
+            <h3>Draft Perjanjian Pemberian Jasa</h3>
+            <p>Kontrak tertulis antara PT dan Nasabah mengenai hak/kewajiban, skema fee tetap, periode efektif EA, dan penyelesaian sengketa.</p>
+            <button type="button" class="btn ghost sm" data-doc="agreement">Baca Pratinjau Dokumen</button>
+          </article>
+
+          <article class="legal-doc-card h-gold">
+            <span class="pasal-badge">DOKUMEN 03</span>
+            <h3>Pemberitahuan Adanya Risiko</h3>
+            <p>Pernyataan pengungkapan risiko perdagangan berjangka &amp; penggunaan Expert Advisor sesuai Pasal 9 Perba No. 12/2022.</p>
+            <button type="button" class="btn ghost sm" data-doc="risk">Baca Pratinjau Dokumen</button>
+          </article>
+
+          <article class="legal-doc-card h-violet">
+            <span class="pasal-badge">DOKUMEN 04</span>
+            <h3>Kebijakan APU-PPT &amp; Privasi (UU PDP)</h3>
+            <p>Prosedur identifikasi nasabah (KYC/CDD), pelaporan transaksi mencurigakan, dan pelindungan data pribadi sesuai hukum Indonesia.</p>
+            <button type="button" class="btn ghost sm" data-doc="aml">Baca Pratinjau Dokumen</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Koridor & Direktori WPA -->
+    <section class="block" id="wpa">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">Wakil Penasihat Berjangka (WPA)</span>
+          <h2 class="sec-title">Koridor Profesi, Batas Kewenangan &amp; Tim WPA</h2>
+          <p class="sec-desc">
+            Izin WPA bersifat perorangan dari Bappebti dan mewajibkan pemegangnya bekerja penuh waktu pada satu PT Penasihat Berjangka tanpa merangkap jabatan di pialang berjangka lain.
+          </p>
+        </div>
+
+        <div class="wpa-grid">
+          <div class="wpa-box allow">
+            <h3>Kewenangan yang Diperbolehkan</h3>
+            <ul>
+              <li><b>✓</b><span>Menyampaikan analisis pasar, riset komoditas/derivatif, dan proyeksi berbasis metode yang dapat dipertanggungjawabkan.</span></li>
+              <li><b>✓</b><span>Memberikan rekomendasi Entry, Stop Loss, Take Profit, dan rasio Risk-to-Reward secara objektif.</span></li>
+              <li><b>✓</b><span>Mengedukasi nasabah mengenai manajemen risiko, ukuran posisi, dan penyusunan rencana transaksi (trading plan).</span></li>
+              <li><b>✓</b><span>Mendampingi pencocokan profil risiko klien terhadap parameter preset mesin Equomatic sesuai Perba No. 12/2022.</span></li>
+            </ul>
+          </div>
+
+          <div class="wpa-box forbid">
+            <h3>Larangan Mutlak (Zero-Tolerance)</h3>
+            <ul>
+              <li><b>✕</b><span>Dilarang menjanjikan keuntungan pasti (fixed return) atau mengklaim bebas risiko kerugian.</span></li>
+              <li><b>✕</b><span>Dilarang menghimpun, menampung, atau mengelola dana nasabah (titip dana).</span></li>
+              <li><b>✕</b><span>Dilarang memasarkan jasa nasihat maupun Expert Advisor dengan skema MLM atau perekrutan berjenjang.</span></li>
+              <li><b>✕</b><span>Dilarang merangkap jabatan pada pialang atau perusahaan berjangka lain di luar PT. ABEZUDA JAYA KAPITAL.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="wpa-team">
+          <article class="advisor-card">
+            <div class="advisor-top">
+              <span class="advisor-id">KODE: WPA-01</span>
+              <span class="advisor-badge">Kandidat Sertifikasi WPA</span>
+            </div>
+            <h4>Lead Quantitative Strategist</h4>
+            <div class="advisor-role">Riset Pasar Komoditi &amp; Mesin Equomatic</div>
+            <p>Bertanggung jawab atas metodologi riset pasar, penyusunan rasional Entry/SL/TP, serta dokumentasi pengujian historis.</p>
+          </article>
+
+          <article class="advisor-card">
+            <div class="advisor-top">
+              <span class="advisor-id">KODE: WPA-02</span>
+              <span class="advisor-badge">Kandidat Sertifikasi WPA</span>
+            </div>
+            <h4>Head of Risk &amp; Compliance</h4>
+            <div class="advisor-role">Kepatuhan Perba 12/2022 &amp; Risk Profiling</div>
+            <p>Mengawasi kesesuaian profil risiko nasabah, keterbukaan informasi Pasal 5, dan penegakan kode etik penasihat berjangka.</p>
+          </article>
+
+          <article class="advisor-card">
+            <div class="advisor-top">
+              <span class="advisor-id">KODE: WPA-03</span>
+              <span class="advisor-badge">Kandidat Sertifikasi WPA</span>
+            </div>
+            <h4>Senior Derivatives Educator</h4>
+            <div class="advisor-role">Edukasi Manajemen Risiko &amp; Trading Plan</div>
+            <p>Memimpin program literasi risiko derivatif, bimbingan penggunaan sistem EA, serta pelatihan manajemen modal bagi nasabah.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FAQ -->
+    <section class="block" id="faq">
+      <div class="wrap">
+        <div class="sec-head center">
+          <span class="eyebrow">Pertanyaan Umum</span>
+          <h2 class="sec-title">Klarifikasi Layanan PT. ABEZUDA JAYA KAPITAL</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button type="button" class="faq-q">Apa hubungan antara PT. ABEZUDA JAYA KAPITAL dengan mesin Equomatic? <span>+</span></button>
+            <div class="faq-a">PT. ABEZUDA JAYA KAPITAL adalah badan hukum Penasihat Berjangka yang bertanggung jawab atas layanan nasihat, edukasi, dan kepatuhan regulasi, sedangkan Equomatic adalah inti mesin kuantitatif dan perangkat lunak Expert Advisor yang dioperasikan serta disupervisi oleh PT. ABEZUDA JAYA KAPITAL di bawah koridor Peraturan Bappebti No. 12 Tahun 2022.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">Apakah PT. ABEZUDA JAYA KAPITAL menerima setoran dana trading atau menerapkan sistem bagi hasil? <span>+</span></button>
+            <div class="faq-a">Tidak. Perusahaan tidak menerima titipan modal trading dan tidak menerapkan bagi hasil (profit sharing). Dana nasabah sepenuhnya tersimpan pada rekening terpisah (segregated account) di Pialang Berjangka berizin pilihan nasabah.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">Apakah sistem Expert Advisor memberikan jaminan profit? <span>+</span></button>
+            <div class="faq-a">Tidak. Perdagangan berjangka mengandung risiko kerugian tinggi. Tidak ada pihak mana pun di bawah regulasi Bappebti yang diperbolehkan menjanjikan profit pasti atau hasil yang dijamin.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">Bagaimana mekanisme kendali nasabah menurut Perba No. 12 Tahun 2022? <span>+</span></button>
+            <div class="faq-a">Nasabah wajib melalui uji kesesuaian profil risiko sebelum mengaktifkan preset EA, menandatangani pernyataan risiko, dan berhak penuh untuk menghentikan, menjeda, atau menyesuaikan batas risiko langsung pada akun MT5 miliknya sendiri.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Pengaduan Konsumen & Risk Disclosure -->
+    <section class="block" id="pengaduan">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">Perlindungan Konsumen &amp; Kontak Resmi</span>
+          <h2 class="sec-title">Layanan Pengaduan Nasabah &amp; Pemberitahuan Adanya Risiko</h2>
+        </div>
+
+        <div class="comp-grid">
+          <div class="panel-card">
+            <span class="tag">KONTAK RESMI &amp; PENGADUAN NASABAH</span>
+            <h3>Meja Kepatuhan PT. ABEZUDA JAYA KAPITAL</h3>
+            <p>Saluran resmi untuk menyampaikan keluhan teknis perangkat lunak, dugaan pelanggaran etika WPA, maupun permintaan klarifikasi dokumen perusahaan:</p>
+            <div class="contact-list">
+              <div class="contact-row"><span>Alamat Kantor Resmi</span><strong>JL. WIJAYA KUSUMA 1 NO. 1, Kel. Munggut, Kec. Wungu, Kab. Madiun, Jawa Timur 61381</strong></div>
+              <div class="contact-row"><span>Telepon / WhatsApp Resmi</span><strong>0851 1131 9168</strong></div>
+              <div class="contact-row"><span>Email Resmi Perusahaan</span><strong>abezuda@gmail.com</strong></div>
+              <div class="contact-row"><span>Jam Layanan Resmi</span><strong>Senin – Jumat, 09.00 – 17.00 WIB</strong></div>
+              <div class="contact-row"><span>SLA Penanganan &amp; Eskalasi</span><strong>Maks. 1×24 Jam Kerja → Musyawarah / Bursa / Bappebti</strong></div>
+            </div>
+          </div>
+
+          <div class="disclosure-box">
+            <h3>Pernyataan Pengungkapan Risiko (Risk Disclosure Statement)</h3>
+            <p>
+              <strong>PERINGATAN RISIKO TINGGI:</strong> Perdagangan Berjangka Komoditi, Valuta Asing (Forex), Emas (XAUUSD), dan instrumen derivatif dengan leverage mengandung tingkat risiko kerugian modal yang sangat tinggi dan mungkin tidak sesuai bagi seluruh investor. Kerugian dapat terjadi melebihi harapan apabila tidak menerapkan manajemen risiko secara disiplin.
+            </p>
+            <p>
+              Seluruh analisis, edukasi, dan sistem Expert Advisor bertenaga mesin kuantitatif Equomatic yang disajikan oleh <strong>PT. ABEZUDA JAYA KAPITAL</strong> bersifat alat bantu pengambilan keputusan bagi nasabah, bukan janji keuntungan tetap dan bukan pengelolaan dana pihak ketiga. Pastikan Anda membaca seluruh isi Dokumen Keterangan Perusahaan, Perjanjian Pemberian Jasa, dan Pemberitahuan Adanya Risiko sebelum mengambil keputusan apa pun.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h4>PT. ABEZUDA JAYA KAPITAL</h4>
+          <p>Perusahaan Penasihat Berjangka &amp; penyelenggara Expert Advisor berbasis teknologi mesin kuantitatif Equomatic.<br>Alamat: JL. WIJAYA KUSUMA 1 NO. 1, Kel. Munggut, Kec. Wungu, Kab. Madiun, Jawa Timur 61381.<br>Telp: 0851 1131 9168 • Email: abezuda@gmail.com.</p>
+        </div>
+        <div>
+          <h4>Navigasi Profil</h4>
+          <ul>
+            <li><a href="#tentang">Visi, Misi &amp; Profil Perusahaan</a></li>
+            <li><a href="#mesin-equomatic">Mesin Kuantitatif Equomatic</a></li>
+            <li><a href="#kewajiban-ea">Kewajiban Pasal 5 Perba 12/2022</a></li>
+            <li><a href="#legalitas">Legalitas, Pengurus &amp; Roadmap</a></li>
+            <li><a href="#dokumen">Dokumen Wajib &amp; APU-PPT</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Referensi Regulator</h4>
+          <ul>
+            <li><a href="https://bappebti.go.id/penasihat_berjangka" target="_blank" rel="noopener noreferrer">Bappebti — Penasihat Berjangka ↗</a></li>
+            <li><a href="https://bappebti.go.id/penasihat_berjangka_ea" target="_blank" rel="noopener noreferrer">Bappebti — Expert Advisor ↗</a></li>
+            <li><a href="#wpa">Koridor &amp; Tim WPA</a></li>
+            <li><a href="#pengaduan">Layanan Pengaduan &amp; Risiko</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 PT. ABEZUDA JAYA KAPITAL. Seluruh hak cipta dilindungi.</span>
+        <span>KBLI 66173 / 66152 • Non-Custodial • Mengacu Peraturan Bappebti No. 6/2020 &amp; No. 12/2022</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Document Preview Modal -->
+  <div class="modal-backdrop" id="docModal" role="dialog" aria-modal="true" aria-labelledby="docModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="docModalTitle">Pratinjau Dokumen</h3>
+        <button type="button" class="btn ghost sm" id="docModalClose">Tutup ✕</button>
+      </div>
+      <div class="modal-body" id="docModalBody"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn ghost sm" id="docPrintBtn">Cetak / Simpan PDF</button>
+        <button type="button" class="btn primary sm" id="docModalOk">Selesai Membaca</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/three.min.js"></script>
+  <script>
+    (function () {
+      /* Theme Toggle */
+      var themeBtn = document.getElementById('themeToggle');
+      var mobThemeBtn = document.getElementById('mobileThemeToggle');
+      function syncThemeBtn() {
+        var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+        if (themeBtn) themeBtn.textContent = isLight ? '☾' : '☀';
+      }
+      function toggleTheme() {
+        var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('ajk-theme', next); } catch (e) {}
+        syncThemeBtn();
+        drawHeroBg();
+        drawEngineChart();
+      }
+      syncThemeBtn();
+      if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
+      if (mobThemeBtn) mobThemeBtn.addEventListener('click', toggleTheme);
+
+      /* Mobile Drawer */
+      var menuBtn = document.getElementById('mobileMenuBtn');
+      var drawer = document.getElementById('mobileDrawer');
+      if (menuBtn && drawer) {
+        menuBtn.addEventListener('click', function () { drawer.classList.toggle('open'); });
+        drawer.querySelectorAll('a').forEach(function (a) {
+          a.addEventListener('click', function () { drawer.classList.remove('open'); });
+        });
+      }
+
+      /* =====================================================================
+         1. DecryptedText Reveal on Hero Headline (Equomatic Signature)
+         ===================================================================== */
+      (function runDecrypt() {
+        var el = document.getElementById('heroDecrypt');
+        if (!el) return;
+        var target = el.getAttribute('data-text') || el.textContent || '';
+        var chars = '0123456789$€¥₿▲▼%#';
+        var revealed = 0;
+        var step = 0;
+        var timer = setInterval(function () {
+          step++;
+          if (step % 2 === 0 && revealed < target.length) revealed++;
+          var html = '';
+          for (var i = 0; i < target.length; i++) {
+            var ch = target[i];
+            if (ch === ' ') { html += ' '; continue; }
+            if (i < revealed) {
+              html += ch;
+            } else {
+              var rnd = chars[Math.floor(Math.random() * chars.length)];
+              html += '<span class="dec-enc">' + rnd + '</span>';
+            }
+          }
+          el.innerHTML = html;
+          if (revealed >= target.length) {
+            clearInterval(timer);
+            el.textContent = target;
+          }
+        }, 28);
+      })();
+
+      /* =====================================================================
+         2. 3D Cursor Tilt + Radial Glare & Scroll Reveal
+         ===================================================================== */
+      var finePtr = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (finePtr) {
+        document.querySelectorAll('.tilt').forEach(function (el) {
+          var max = Number(el.getAttribute('data-tilt-max') || 4);
+          var raf = 0, tx = 0, ty = 0, cx = 0, cy = 0, th = 0, ch = 0, px = 0.5, py = 0.5;
+          function tick() {
+            cx += (tx - cx) * 0.12;
+            cy += (ty - cy) * 0.12;
+            ch += (th - ch) * 0.12;
+            el.style.transform = 'perspective(1100px) rotateX(' + cy.toFixed(3) + 'deg) rotateY(' + cx.toFixed(3) + 'deg) translateY(' + (-4 * ch).toFixed(2) + 'px)';
+            el.style.setProperty('--px', px.toFixed(3));
+            el.style.setProperty('--py', py.toFixed(3));
+            el.style.setProperty('--hover', ch.toFixed(3));
+            var settled = Math.abs(tx - cx) < 0.01 && Math.abs(ty - cy) < 0.01 && Math.abs(th - ch) < 0.005;
+            raf = settled ? 0 : requestAnimationFrame(tick);
+          }
+          el.addEventListener('pointermove', function (e) {
+            var r = el.getBoundingClientRect();
+            px = (e.clientX - r.left) / r.width;
+            py = (e.clientY - r.top) / r.height;
+            tx = (px - 0.5) * 2 * max;
+            ty = -(py - 0.5) * 2 * max;
+            th = 1;
+            if (!raf) raf = requestAnimationFrame(tick);
+          });
+          el.addEventListener('pointerleave', function () {
+            tx = 0; ty = 0; th = 0; px = 0.5; py = 0.5;
+            if (!raf) raf = requestAnimationFrame(tick);
+          });
+        });
+      }
+
+      var revEls = document.querySelectorAll('[data-reveal]');
+      if ('IntersectionObserver' in window) {
+        var revIo = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) {
+              en.target.classList.add('in');
+              revIo.unobserve(en.target);
+            }
+          });
+        }, { rootMargin: '0px 0px -8% 0px' });
+        revEls.forEach(function (el) { revIo.observe(el); });
+      } else {
+        revEls.forEach(function (el) { el.classList.add('in'); });
+      }
+
+      /* =====================================================================
+         3. Equomatic 60fps RealtimeChartHero (EMA + Glow + Sub-Tick Breathing + Price Tag)
+         ===================================================================== */
+      var heroCv = document.getElementById('heroChartCanvas');
+      var heroBars = [];
+      var heroServerPrice = 2642.50;
+      var heroCurrPrice = 2642.50;
+      (function seedHero() {
+        var base = 2628.0;
+        for (var i = 0; i < 48; i++) {
+          var o = base;
+          var chg = (Math.sin(i * 0.38) * 1.1 + (Math.random() - 0.47) * 1.8);
+          var c = o + chg;
+          base = c;
+          heroBars.push({
+            o: o, c: c,
+            h: Math.max(o, c) + Math.random() * 1.6,
+            l: Math.min(o, c) - Math.random() * 1.6
+          });
+        }
+        heroServerPrice = heroBars[heroBars.length - 1].c;
+        heroCurrPrice = heroServerPrice;
+      })();
+
+      function getPal() {
+        var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+        return isLight
+          ? { bull: '#059669', bear: '#DC2626', gold: '#A86A12', grid: 'rgba(15,23,42,0.07)', axis: 'rgba(15,23,42,0.12)', label: '#475569', ink: '#0F172A', light: true }
+          : { bull: '#00F59B', bear: '#EF4444', gold: '#F5B524', grid: 'rgba(255,255,255,0.06)', axis: 'rgba(255,255,255,0.10)', label: 'rgba(148,163,184,0.78)', ink: '#E2E8F0', light: false };
+      }
+
+      var heroTickCount = 0;
+      setInterval(function () {
+        if (!heroBars.length) return;
+        heroTickCount++;
+        var last = heroBars[heroBars.length - 1];
+        var noise = (Math.random() - 0.495) * 0.22;
+        var drift = Math.sin(heroTickCount * 0.28) * 0.14;
+        var restoring = -(heroCurrPrice - heroServerPrice) * 0.14;
+        heroCurrPrice = Number((heroCurrPrice + drift + noise + restoring).toFixed(2));
+        last.c = heroCurrPrice;
+        if (heroCurrPrice > last.h) last.h = heroCurrPrice;
+        if (heroCurrPrice < last.l) last.l = heroCurrPrice;
+        if (heroTickCount % 22 === 0) {
+          var nextO = last.c;
+          var nextC = nextO + (Math.random() - 0.47) * 1.4;
+          heroServerPrice = nextC;
+          heroCurrPrice = nextC;
+          heroBars.shift();
+          heroBars.push({ o: nextO, c: nextC, h: Math.max(nextO, nextC) + 0.8, l: Math.min(nextO, nextC) - 0.8 });
+        }
+      }, 180);
+
+      function drawHeroBg() {
+        if (!heroCv) return;
+        var ctx = heroCv.getContext('2d');
+        if (!ctx) return;
+        var dpr = Math.min(2, window.devicePixelRatio || 1);
+        var w = heroCv.clientWidth;
+        var h = heroCv.clientHeight;
+        if (!w || !h) return;
+        if (heroCv.width !== Math.round(w * dpr) || heroCv.height !== Math.round(h * dpr)) {
+          heroCv.width = Math.round(w * dpr);
+          heroCv.height = Math.round(h * dpr);
+        }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+        var pal = getPal();
+        var count = heroBars.length;
+        if (!count) return;
+
+        var minP = Infinity, maxP = -Infinity;
+        for (var i = 0; i < count; i++) {
+          if (heroBars[i].l < minP) minP = heroBars[i].l;
+          if (heroBars[i].h > maxP) maxP = heroBars[i].h;
+        }
+        var rawRange = Math.max(maxP - minP, 2);
+        var adjMin = minP - rawRange * 0.12;
+        var adjMax = maxP + rawRange * 0.12;
+        var pRange = adjMax - adjMin;
+        var topPad = h * 0.14;
+        var botPad = h * 0.16;
+        var usableH = h - topPad - botPad;
+        var getY = function (p) { return (h - botPad) - ((p - adjMin) / pRange) * usableH; };
+        var isMob = w < 768;
+        var rightM = isMob ? 32 : 96;
+        var leftM = isMob ? 12 : 32;
+        var chartW = Math.max(w - rightM - leftM, 120);
+        var spacing = chartW / (count + 1);
+
+        // 1. Price Axis & Horizontal Grid
+        if (!isMob) {
+          ctx.strokeStyle = pal.axis;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(w - rightM, topPad - 16);
+          ctx.lineTo(w - rightM, h - botPad + 10);
+          ctx.stroke();
+        }
+        ctx.strokeStyle = pal.grid;
+        ctx.lineWidth = 1;
+        ctx.setLineDash([4, 6]);
+        for (var g = 0; g <= 5; g++) {
+          var gp = adjMin + pRange * (g / 5);
+          var gy = getY(gp);
+          ctx.beginPath(); ctx.moveTo(leftM, gy); ctx.lineTo(w - rightM, gy); ctx.stroke();
+          if (!isMob) {
+            ctx.fillStyle = pal.label;
+            ctx.font = '11px "JetBrains Mono", monospace';
+            ctx.textAlign = 'right';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('$' + gp.toFixed(2), w - 12, gy);
+          }
+        }
+        ctx.setLineDash([]);
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'alphabetic';
+
+        // 2. 9-Period EMA Trendline + Gradient Fill
+        var emaPts = [];
+        var ema = heroBars[0].c;
+        var k = 2 / 10;
+        for (var j = 0; j < count; j++) {
+          ema = (heroBars[j].c * k) + (ema * (1 - k));
+          emaPts.push({ x: leftM + (j + 1) * spacing, y: getY(ema), val: ema });
+        }
+        var currEma = emaPts[count - 1].val;
+        var isBullTrend = heroCurrPrice >= currEma;
+        var trendCol = isBullTrend ? pal.bull : pal.bear;
+
+        var fillGrad = ctx.createLinearGradient(0, topPad, 0, h - botPad);
+        fillGrad.addColorStop(0, isBullTrend ? (pal.light ? 'rgba(5,150,105,0.14)' : 'rgba(0,245,155,0.18)') : (pal.light ? 'rgba(220,38,38,0.14)' : 'rgba(239,68,68,0.18)'));
+        fillGrad.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.beginPath();
+        ctx.moveTo(emaPts[0].x, h - botPad);
+        for (var a = 0; a < emaPts.length; a++) ctx.lineTo(emaPts[a].x, emaPts[a].y);
+        ctx.lineTo(emaPts[emaPts.length - 1].x, h - botPad);
+        ctx.closePath();
+        ctx.fillStyle = fillGrad;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(emaPts[0].x, emaPts[0].y);
+        for (var b = 1; b < emaPts.length; b++) {
+          var xc = (emaPts[b].x + emaPts[b - 1].x) / 2;
+          var yc = (emaPts[b].y + emaPts[b - 1].y) / 2;
+          ctx.quadraticCurveTo(emaPts[b - 1].x, emaPts[b - 1].y, xc, yc);
+        }
+        ctx.strokeStyle = trendCol;
+        ctx.shadowColor = trendCol;
+        ctx.shadowBlur = pal.light ? 5 : 14;
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+
+        // 3. Glowing Candlesticks
+        var cw = Math.max(Math.min(spacing * 0.65, 16), 6);
+        for (var cIdx = 0; cIdx < count; cIdx++) {
+          var kc = heroBars[cIdx];
+          var cx = leftM + (cIdx + 1) * spacing;
+          var isB = kc.c >= kc.o;
+          var col = isB ? pal.bull : pal.bear;
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(cx, getY(kc.h)); ctx.lineTo(cx, getY(kc.l)); ctx.stroke();
+
+          var yO = getY(kc.o), yC = getY(kc.c);
+          var bY = Math.min(yO, yC), bH = Math.max(Math.abs(yC - yO), 3.5);
+          ctx.fillStyle = col;
+          ctx.shadowColor = col;
+          ctx.shadowBlur = pal.light ? 3 : (isB ? 10 : 6);
+          ctx.beginPath();
+          if (ctx.roundRect) ctx.roundRect(cx - cw / 2, bY, cw, bH, 2.5);
+          else ctx.rect(cx - cw / 2, bY, cw, bH);
+          ctx.fill();
+          ctx.shadowBlur = 0;
+        }
+
+        // 4. Live Price Dotted Line & Glowing Price Pill on Right Axis
+        var curY = getY(heroCurrPrice);
+        ctx.strokeStyle = trendCol;
+        ctx.lineWidth = 1.4;
+        ctx.setLineDash([3, 4]);
+        ctx.beginPath(); ctx.moveTo(leftM, curY); ctx.lineTo(w - rightM, curY); ctx.stroke();
+        ctx.setLineDash([]);
+
+        var bw = isMob ? 66 : Math.max(rightM - 12, 76);
+        var bh = 22;
+        var bx = isMob ? (w - bw - 6) : (w - rightM + 4);
+        var by = curY - bh / 2;
+        ctx.fillStyle = trendCol;
+        ctx.shadowColor = trendCol;
+        ctx.shadowBlur = pal.light ? 4 : 10;
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(bx, by, bw, bh, 4); else ctx.rect(bx, by, bw, bh);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+
+        ctx.fillStyle = pal.light ? '#FFFFFF' : (isBullTrend ? '#03140C' : '#FFFFFF');
+        ctx.font = 'bold 11px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('$' + heroCurrPrice.toFixed(2), bx + bw / 2, curY);
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'alphabetic';
+      }
+
+      /* =====================================================================
+         4. Interactive 30fps Scrolling Engine Candlestick Stage (#mesin-equomatic)
+         ===================================================================== */
+      var engCv = document.getElementById('engineCandleCanvas');
+      var tipEl = document.getElementById('candleTip');
+      var engTitle = document.getElementById('engTitle');
+      var engDesc = document.getElementById('engDesc');
+      var currentEng = 'v6';
+      var hoverPt = null;
+
+      var ENG_INFO = {
+        v6: {
+          title: 'V6 Balanced Council — Multi-AI Consensus',
+          desc: 'Lima model kecerdasan buatan mengevaluasi struktur pasar secara paralel dengan lapisan Anti-FOMO Veto untuk menghasilkan parameter Entry, Stop Loss, dan Take Profit yang disiplin tanpa emosi manusia.',
+          drift: 0.35, vol: 2.2
+        },
+        v7: {
+          title: 'V7 Smart Money Concepts — Institutional Orderblock',
+          desc: 'Memetakan zona likuiditas, Fair Value Gap, dan Break of Structure untuk pendekatan konservatif dengan penyaringan volatilitas ketat.',
+          drift: 0.22, vol: 1.5
+        },
+        v8: {
+          title: 'V8 Quantum Harmonic — Adaptive Volatility',
+          desc: 'Menganalisis rasio harmonik multi-gelombang dengan kalibrasi ukuran lot dinamis serta batas keras Drawdown Guardrail bagi nasabah berpengalaman.',
+          drift: 0.48, vol: 2.9
+        }
+      };
+
+      var engCandles = [];
+      function seedEng(mode) {
+        var cfg = ENG_INFO[mode] || ENG_INFO.v6;
+        engCandles = [];
+        var p = 2640;
+        for (var i = 0; i < 42; i++) {
+          var o = p;
+          var c = o + (i > 22 ? cfg.drift : -0.06) + (Math.random() - 0.47) * cfg.vol;
+          engCandles.push({ o: o, h: Math.max(o, c) + Math.random() * 1.4, l: Math.min(o, c) - Math.random() * 1.4, c: c });
+          p = c;
+        }
+      }
+      seedEng('v6');
+
+      function drawEngineChart() {
+        if (!engCv) return;
+        var ctx = engCv.getContext('2d');
+        if (!ctx) return;
+        var dpr = Math.min(2, window.devicePixelRatio || 1);
+        var w = engCv.clientWidth;
+        var h = engCv.clientHeight;
+        if (!w || !h) return;
+        if (engCv.width !== Math.round(w * dpr) || engCv.height !== Math.round(h * dpr)) {
+          engCv.width = Math.round(w * dpr);
+          engCv.height = Math.round(h * dpr);
+        }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+        var pal = getPal();
+
+        var hi = -Infinity, lo = Infinity;
+        engCandles.forEach(function (k) { if (k.h > hi) hi = k.h; if (k.l < lo) lo = k.l; });
+        var pad = 14;
+        var mapY = function (v) { return pad + (1 - (v - lo) / (hi - lo || 1)) * (h - pad * 2); };
+
+        ctx.strokeStyle = pal.grid;
+        ctx.setLineDash([3, 6]);
+        for (var g = 1; g < 4; g++) {
+          ctx.beginPath(); ctx.moveTo(0, (h * g) / 4); ctx.lineTo(w, (h * g) / 4); ctx.stroke();
+        }
+        ctx.setLineDash([]);
+
+        var step = w / engCandles.length;
+        var hiIdx = hoverPt ? Math.max(0, Math.min(engCandles.length - 1, Math.floor(hoverPt.x / step))) : -1;
+        engCandles.forEach(function (k, i) {
+          var cx = i * step + step / 2;
+          var up = k.c >= k.o;
+          ctx.globalAlpha = (hiIdx === -1 || hiIdx === i) ? 1 : 0.45;
+          ctx.strokeStyle = ctx.fillStyle = up ? pal.bull : pal.bear;
+          ctx.lineWidth = 1.25;
+          ctx.beginPath(); ctx.moveTo(cx, mapY(k.h)); ctx.lineTo(cx, mapY(k.l)); ctx.stroke();
+          var top = mapY(Math.max(k.o, k.c));
+          var bh = Math.max(2, mapY(Math.min(k.o, k.c)) - top);
+          ctx.fillRect(cx - step * 0.3, top, step * 0.6, bh);
+        });
+        ctx.globalAlpha = 1;
+
+        var lastK = engCandles[engCandles.length - 1];
+        if (lastK) {
+          var ly = mapY(lastK.c);
+          ctx.strokeStyle = lastK.c >= lastK.o ? pal.bull : pal.bear;
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath(); ctx.moveTo(0, ly); ctx.lineTo(w, ly); ctx.stroke();
+          ctx.setLineDash([]);
+        }
+
+        if (hoverPt && hiIdx >= 0 && tipEl) {
+          var k = engCandles[hiIdx];
+          var cxp = hiIdx * step + step / 2;
+          ctx.strokeStyle = pal.ink;
+          ctx.globalAlpha = 0.55;
+          ctx.setLineDash([2, 4]);
+          ctx.beginPath(); ctx.moveTo(cxp, 0); ctx.lineTo(cxp, h); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(0, hoverPt.y); ctx.lineTo(w, hoverPt.y); ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.globalAlpha = 1;
+
+          var pct = ((k.c - k.o) / k.o) * 100;
+          tipEl.style.display = 'block';
+          tipEl.style.color = k.c >= k.o ? pal.bull : pal.bear;
+          tipEl.textContent = (k.c >= k.o ? '▲ BULL ' : '▼ BEAR ') + (pct >= 0 ? '+' : '') + pct.toFixed(2) + '%';
+          var tx = Math.min(w - 130, Math.max(6, cxp + 10));
+          var ty = Math.max(6, Math.min(h - 32, hoverPt.y - 30));
+          tipEl.style.transform = 'translate(' + tx + 'px, ' + ty + 'px)';
+        } else if (tipEl) {
+          tipEl.style.display = 'none';
+        }
+      }
+
+      if (engCv) {
+        engCv.addEventListener('pointermove', function (e) {
+          var r = engCv.getBoundingClientRect();
+          hoverPt = { x: e.clientX - r.left, y: e.clientY - r.top };
+        });
+        engCv.addEventListener('pointerleave', function () { hoverPt = null; });
+      }
+
+      document.querySelectorAll('.eng-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var mode = btn.getAttribute('data-eng') || 'v6';
+          currentEng = mode;
+          document.querySelectorAll('.eng-btn').forEach(function (b) { b.classList.remove('on'); });
+          btn.classList.add('on');
+          var info = ENG_INFO[mode] || ENG_INFO.v6;
+          if (engTitle) engTitle.textContent = info.title;
+          if (engDesc) engDesc.textContent = info.desc;
+          seedEng(mode);
+        });
+      });
+
+      /* Unified 60fps Animation Loop (Hero Live Chart + 30fps Engine Stage) */
+      var lastEngFrame = 0;
+      var engTick = 0;
+      function animLoop(ts) {
+        drawHeroBg();
+        if (ts - lastEngFrame >= 34) {
+          lastEngFrame = ts;
+          engTick++;
+          var cfg = ENG_INFO[currentEng] || ENG_INFO.v6;
+          var last = engCandles[engCandles.length - 1];
+          if (last) {
+            last.c += (Math.random() - 0.46) * (cfg.vol * 0.16);
+            if (last.c > last.h) last.h = last.c;
+            if (last.c < last.l) last.l = last.c;
+            if (engTick % 24 === 0) {
+              var o = last.c;
+              var c = o + cfg.drift * 0.55 + (Math.random() - 0.48) * cfg.vol;
+              engCandles.shift();
+              engCandles.push({ o: o, h: Math.max(o, c) + Math.random() * 1.2, l: Math.min(o, c) - Math.random() * 1.2, c: c });
+            }
+          }
+          drawEngineChart();
+        }
+        requestAnimationFrame(animLoop);
+      }
+      requestAnimationFrame(animLoop);
+      window.addEventListener('resize', function () { drawHeroBg(); drawEngineChart(); });
+
+      /* =====================================================================
+         5. Equomatic 3D Virtual Trading Floor (Three.js WebGL + 2D Fallback)
+         ===================================================================== */
+      (function initVirtualFloor3D() {
+        var host = document.getElementById('floorGlHost');
+        var labelHost = document.getElementById('floorLabels');
+        if (!host || !labelHost) return;
+
+        var AI = [
+          { name: 'Claude', color: 0x00f59b, hex: '#00F59B', rgb: '0, 245, 155' },
+          { name: 'GPT', color: 0x22d3ee, hex: '#22D3EE', rgb: '34, 211, 238' },
+          { name: 'DeepSeek', color: 0x8b9cff, hex: '#8B9CFF', rgb: '139, 156, 255' },
+          { name: 'Gemini', color: 0xf5b524, hex: '#F5B524', rgb: '245, 181, 36' },
+          { name: 'LLaMA', color: 0xc084fc, hex: '#C084FC', rgb: '192, 132, 252' }
+        ];
+        var BG = 0x05090c;
+        var MINT = 0x00f59b;
+        var GOLD = 0xf5b524;
+        var HUBS = [
+          { lat: 51.51, lng: -0.13 },
+          { lat: 40.71, lng: -74.0 },
+          { lat: 35.68, lng: 139.69 },
+          { lat: -33.87, lng: 151.21 }
+        ];
+        var NODE = { lat: 1.35, lng: 103.82 };
+        var SCREENS = ['XAUUSD · V7 SMC', '5-AI COUNCIL · CONSENSUS', 'RISK GUARDRAIL · ACTIVE', 'MT5 BRIDGE · NODE #42'];
+
+        function startFallback2D() {
+          var cv = document.createElement('canvas');
+          cv.style.cssText = 'width:100%;height:100%;display:block;cursor:grab;touch-action:none;position:absolute;inset:0;';
+          host.innerHTML = '';
+          host.appendChild(cv);
+          var ctx = cv.getContext('2d');
+          if (!ctx) return;
+
+          var W = 1, H = 1, yaw = 0.6, vel = 0, dragging = false, lastX = 0;
+          var t0 = performance.now();
+          labelHost.innerHTML = '';
+          var labels = AI.map(function (ai) {
+            var el = document.createElement('div');
+            el.className = 'floor-label';
+            el.style.setProperty('--c', ai.hex);
+            el.textContent = ai.name;
+            labelHost.appendChild(el);
+            return el;
+          });
+
+          cv.addEventListener('pointerdown', function (e) { dragging = true; lastX = e.clientX; cv.style.cursor = 'grabbing'; });
+          window.addEventListener('pointermove', function (e) {
+            if (!dragging) return;
+            var dx = e.clientX - lastX; lastX = e.clientX;
+            vel = -dx * 0.005; yaw += vel;
+          });
+          window.addEventListener('pointerup', function () { dragging = false; cv.style.cursor = 'grab'; });
+
+          function resize2D() {
+            var dpr = Math.min(window.devicePixelRatio || 1, 2);
+            W = host.clientWidth || 540; H = host.clientHeight || 460;
+            cv.width = W * dpr; cv.height = H * dpr;
+          }
+          resize2D();
+          window.addEventListener('resize', resize2D);
+
+          function frame2D(now) {
+            var t = (now - t0) / 1000;
+            if (!dragging) { vel *= 0.94; yaw += vel + 0.0022; }
+            var dpr = Math.min(window.devicePixelRatio || 1, 2);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            ctx.fillStyle = '#05090C';
+            ctx.fillRect(0, 0, W, H);
+            var cx = W / 2, cy = H / 2 + 24;
+
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.scale(1, 0.44);
+            var maxR = Math.min(W * 0.45, 240);
+            for (var r = 40; r <= maxR; r += 36) {
+              ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2);
+              ctx.strokeStyle = 'rgba(0,245,155,0.22)'; ctx.lineWidth = 1.2; ctx.stroke();
+            }
+            ctx.restore();
+
+            // Globe
+            var globeY = cy - 42, globeR = 36;
+            ctx.save();
+            ctx.translate(cx, globeY);
+            for (var i = 0; i < 72; i++) {
+              var phi = Math.acos(-1 + (2 * i) / 72);
+              var th = Math.sqrt(72 * Math.PI) * phi + t * 0.4;
+              var gx = Math.cos(th) * Math.sin(phi) * globeR;
+              var gy = Math.cos(phi) * globeR;
+              var gz = Math.sin(th) * Math.sin(phi) * globeR;
+              ctx.fillStyle = 'rgba(0,245,155,' + Math.max(0.12, 0.2 + ((gz / globeR) + 1) * 0.38) + ')';
+              ctx.beginPath(); ctx.arc(gx, gy, 1.4, 0, Math.PI * 2); ctx.fill();
+            }
+            ctx.restore();
+
+            // 5 AI Nodes
+            var orbitRX = Math.min(W * 0.36, 175), orbitRY = orbitRX * 0.45;
+            var speakerIdx = Math.floor((t * 1000) / 2400) % AI.length;
+            var nodes = AI.map(function (ai, idx) {
+              var angle = (idx / AI.length) * Math.PI * 2 + yaw;
+              var depth = Math.sin(angle);
+              return { ai: ai, idx: idx, nx: cx + Math.cos(angle) * orbitRX, ny: cy + depth * orbitRY, depth: depth };
+            }).sort(function (a, b) { return a.depth - b.depth; });
+
+            nodes.forEach(function (n) {
+              var isSp = n.idx === speakerIdx;
+              var sc = 0.85 + (n.depth + 1) * 0.15;
+              var pH = 52 * sc;
+              ctx.beginPath();
+              ctx.ellipse(n.nx, n.ny + 24, 20 * sc, 8 * sc, 0, 0, Math.PI * 2);
+              ctx.fillStyle = 'rgba(' + n.ai.rgb + ',' + (isSp ? 0.35 : 0.15) + ')'; ctx.fill();
+              ctx.strokeStyle = n.ai.hex; ctx.lineWidth = isSp ? 2.2 : 1.2; ctx.stroke();
+
+              var grad = ctx.createLinearGradient(n.nx, n.ny + 24, n.nx, n.ny + 24 - pH);
+              grad.addColorStop(0, 'rgba(' + n.ai.rgb + ',' + (isSp ? 0.5 : 0.25) + ')');
+              grad.addColorStop(1, 'rgba(' + n.ai.rgb + ',0.02)');
+              ctx.fillStyle = grad;
+              ctx.fillRect(n.nx - 11 * sc, n.ny + 24 - pH, 22 * sc, pH);
+
+              var hy = n.ny + 24 - pH - 14 + Math.sin(t * 2.8 + n.idx) * 5;
+              var crW = 11 * sc * Math.abs(Math.cos(t * 1.8 + n.idx)) + 4;
+              var crH = 15 * sc;
+              ctx.save(); ctx.translate(n.nx, hy);
+              ctx.fillStyle = n.ai.hex;
+              ctx.beginPath(); ctx.moveTo(0, -crH); ctx.lineTo(crW, 0); ctx.lineTo(0, crH); ctx.lineTo(-crW, 0); ctx.closePath(); ctx.fill();
+              ctx.restore();
+
+              var lbl = labels[n.idx];
+              if (lbl) {
+                lbl.style.transform = 'translate(' + n.nx.toFixed(1) + 'px,' + (hy - 22).toFixed(1) + 'px) translate(-50%,-100%) scale(' + sc.toFixed(2) + ')';
+                lbl.classList.toggle('on', isSp);
+                lbl.textContent = isSp ? '• ' + n.ai.name : n.ai.name;
+              }
+            });
+            requestAnimationFrame(frame2D);
+          }
+          requestAnimationFrame(frame2D);
+        }
+
+        if (typeof window.THREE === 'undefined') {
+          startFallback2D();
+          return;
+        }
+
+        var renderer = null;
+        var cfgs = [
+          { antialias: true, alpha: false, powerPreference: 'high-performance' },
+          { antialias: true, alpha: false },
+          { antialias: false, alpha: false }
+        ];
+        for (var ci = 0; ci < cfgs.length; ci++) {
+          try {
+            var r = new THREE.WebGLRenderer(cfgs[ci]);
+            if (r && r.getContext()) { renderer = r; break; }
+          } catch (e) {}
+        }
+        if (!renderer || !renderer.getContext()) {
+          startFallback2D();
+          return;
+        }
+
+        var dpr = Math.min(1.5, window.devicePixelRatio || 1);
+        renderer.setPixelRatio(dpr);
+        renderer.setClearColor(BG, 1);
+        host.appendChild(renderer.domElement);
+
+        function applySRGB(tex) {
+          if ('SRGBColorSpace' in THREE) tex.colorSpace = THREE.SRGBColorSpace;
+          else if ('sRGBEncoding' in THREE) tex.encoding = THREE.sRGBEncoding;
+        }
+        function glowTex() {
+          var c = document.createElement('canvas'); c.width = c.height = 128;
+          var g = c.getContext('2d');
+          var grd = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+          grd.addColorStop(0, 'rgba(255,255,255,1)');
+          grd.addColorStop(0.25, 'rgba(255,255,255,.55)');
+          grd.addColorStop(1, 'rgba(255,255,255,0)');
+          g.fillStyle = grd; g.fillRect(0, 0, 128, 128);
+          var t = new THREE.CanvasTexture(c); applySRGB(t); return t;
+        }
+        function beamTexFn() {
+          var c = document.createElement('canvas'); c.width = 4; c.height = 128;
+          var g = c.getContext('2d');
+          var grd = g.createLinearGradient(0, 0, 0, 128);
+          grd.addColorStop(0, 'rgba(255,255,255,0)');
+          grd.addColorStop(0.6, 'rgba(255,255,255,.35)');
+          grd.addColorStop(1, 'rgba(255,255,255,.9)');
+          g.fillStyle = grd; g.fillRect(0, 0, 4, 128);
+          return new THREE.CanvasTexture(c);
+        }
+        function latLngVec(lat, lng, rad) {
+          var phi = ((90 - lat) * Math.PI) / 180;
+          var th = ((lng + 180) * Math.PI) / 180;
+          return new THREE.Vector3(-rad * Math.sin(phi) * Math.cos(th), rad * Math.cos(phi), rad * Math.sin(phi) * Math.sin(th));
+        }
+        function makeHoloScreen(title, seed) {
+          var W = 512, H = 288;
+          var c = document.createElement('canvas'); c.width = W; c.height = H;
+          var g = c.getContext('2d');
+          var tex = new THREE.CanvasTexture(c);
+          applySRGB(tex);
+          tex.wrapS = THREE.RepeatWrapping; tex.repeat.x = -1;
+          var price = 100 + seed * 7;
+          var ks = [];
+          for (var i = 0; i < 32; i++) {
+            var o = price;
+            price += (Math.sin(i * 0.45 + seed) * 0.6 + (Math.random() - 0.45)) * 1.6;
+            ks.push({ o: o, c: price, h: Math.max(o, price) + Math.random() * 1.2, l: Math.min(o, price) - Math.random() * 1.2 });
+          }
+          function drawSc() {
+            g.clearRect(0, 0, W, H);
+            g.fillStyle = 'rgba(4,14,18,0.78)'; g.fillRect(0, 0, W, H);
+            g.strokeStyle = 'rgba(0,245,155,0.55)'; g.lineWidth = 3; g.strokeRect(1.5, 1.5, W - 3, H - 3);
+            g.fillStyle = 'rgba(0,245,155,0.95)'; g.font = '700 22px "JetBrains Mono", monospace';
+            g.fillText(title, 22, 40);
+            g.fillStyle = 'rgba(148,163,184,0.7)'; g.font = '500 16px "JetBrains Mono", monospace';
+            g.fillText('LIVE', W - 70, 40);
+            g.fillStyle = '#00F59B'; g.beginPath(); g.arc(W - 84, 34, 5, 0, Math.PI * 2); g.fill();
+            var hi = -Infinity, lo = Infinity;
+            ks.forEach(function (k) { hi = Math.max(hi, k.h); lo = Math.min(lo, k.l); });
+            var mapY = function (v) { return 70 + (1 - (v - lo) / (hi - lo || 1)) * (H - 100); };
+            var st = (W - 40) / ks.length;
+            g.lineWidth = 2;
+            ks.forEach(function (k, idx) {
+              var x = 20 + idx * st + st / 2;
+              var up = k.c >= k.o;
+              g.strokeStyle = g.fillStyle = up ? '#00F59B' : '#FF4D5E';
+              g.beginPath(); g.moveTo(x, mapY(k.h)); g.lineTo(x, mapY(k.l)); g.stroke();
+              var tp = mapY(Math.max(k.o, k.c));
+              g.fillRect(x - st * 0.3, tp, st * 0.6, Math.max(2, mapY(Math.min(k.o, k.c)) - tp));
+            });
+            tex.needsUpdate = true;
+          }
+          drawSc();
+          return {
+            tex: tex,
+            tick: function () {
+              var last = ks[ks.length - 1];
+              last.c += (Math.random() - 0.46) * 0.8;
+              last.h = Math.max(last.h, last.c); last.l = Math.min(last.l, last.c);
+              if (Math.random() < 0.18) { var o = last.c; ks.push({ o: o, c: o, h: o, l: o }); ks.shift(); }
+              drawSc();
+            }
+          };
+        }
+
+        var scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(BG, 0.055);
+        var camera = new THREE.PerspectiveCamera(36, 1, 0.1, 80);
+        var world = new THREE.Group();
+        scene.add(world);
+
+        var glow = glowTex();
+        var beamTex = beamTexFn();
+
+        scene.add(new THREE.AmbientLight(0x9fb8c0, 0.4));
+        var key = new THREE.DirectionalLight(0xcfefff, 0.9);
+        key.position.set(5, 9, 6);
+        scene.add(key);
+        var coreLight = new THREE.PointLight(MINT, 6, 9, 1.6);
+        coreLight.position.set(0, 2.7, 0);
+        scene.add(coreLight);
+
+        // Floor Grid
+        var floorMat = new THREE.ShaderMaterial({
+          uniforms: { uTime: { value: 0 }, uColor: { value: new THREE.Color(MINT) }, uGold: { value: new THREE.Color(GOLD) } },
+          vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+          fragmentShader:
+            'varying vec2 vUv; uniform float uTime; uniform vec3 uColor; uniform vec3 uGold;' +
+            'float grid(vec2 p){ vec2 g = abs(fract(p - 0.5) - 0.5) / fwidth(p); return 1.0 - min(min(g.x, g.y), 1.0); }' +
+            'void main(){' +
+            '  vec2 p = (vUv - 0.5) * 18.0; float d = length(p); float fade = smoothstep(9.0, 2.5, d);' +
+            '  float g = grid(p) * 0.28 + grid(p / 3.0) * 0.5;' +
+            '  float wave = mod(uTime * 1.5, 10.0);' +
+            '  float ring = smoothstep(0.35, 0.0, abs(d - wave)) * smoothstep(10.0, 1.0, d);' +
+            '  float inner = smoothstep(2.6, 2.45, d) * smoothstep(2.3, 2.45, d);' +
+            '  vec3 col = uColor * (g * 0.5 * fade + ring * 0.55) + uGold * inner * 0.38;' +
+            '  col += vec3(0.012, 0.03, 0.035) * fade;' +
+            '  gl_FragColor = vec4(col, 1.0);' +
+            '}'
+        });
+        var floor = new THREE.Mesh(new THREE.CircleGeometry(9, 96), floorMat);
+        floor.rotation.x = -Math.PI / 2;
+        world.add(floor);
+
+        // Podium + Globe
+        var metal = new THREE.MeshStandardMaterial({ color: 0x0f1a20, roughness: 0.35, metalness: 0.8 });
+        var podium = new THREE.Mesh(new THREE.CylinderGeometry(1.25, 1.45, 0.5, 64), metal);
+        podium.position.y = 0.25; world.add(podium);
+        var podiumRing = new THREE.Mesh(new THREE.TorusGeometry(1.26, 0.03, 8, 96), new THREE.MeshBasicMaterial({ color: MINT }));
+        podiumRing.rotation.x = Math.PI / 2; podiumRing.position.y = 0.5; world.add(podiumRing);
+
+        var globe = new THREE.Group();
+        globe.position.y = 2.7; world.add(globe);
+        var R = 1.45, N = 1100, pts = new Float32Array(N * 3);
+        for (var i = 0; i < N; i++) {
+          var yy = 1 - (i / (N - 1)) * 2;
+          var rr = Math.sqrt(1 - yy * yy);
+          var th = i * Math.PI * (3 - Math.sqrt(5));
+          pts[i * 3] = Math.cos(th) * rr * R;
+          pts[i * 3 + 1] = yy * R;
+          pts[i * 3 + 2] = Math.sin(th) * rr * R;
+        }
+        var dotGeo = new THREE.BufferGeometry();
+        dotGeo.setAttribute('position', new THREE.BufferAttribute(pts, 3));
+        globe.add(new THREE.Points(dotGeo, new THREE.PointsMaterial({ color: MINT, size: 0.038, transparent: true, opacity: 0.78, blending: THREE.AdditiveBlending, depthWrite: false })));
+        globe.add(new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(R * 1.02, 2)), new THREE.LineBasicMaterial({ color: MINT, transparent: true, opacity: 0.08 })));
+        var globeGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow, color: MINT, transparent: true, opacity: 0.28, blending: THREE.AdditiveBlending, depthWrite: false }));
+        globeGlow.scale.setScalar(4.6); globe.add(globeGlow);
+
+        var nodePos = latLngVec(NODE.lat, NODE.lng, R);
+        var nodeDot = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 10), new THREE.MeshBasicMaterial({ color: GOLD }));
+        nodeDot.position.copy(nodePos); globe.add(nodeDot);
+
+        var arcs = HUBS.map(function (hb, idx) {
+          var end = latLngVec(hb.lat, hb.lng, R);
+          var mid = nodePos.clone().add(end).multiplyScalar(0.5).normalize().multiplyScalar(R * 1.55);
+          var curve = new THREE.QuadraticBezierCurve3(nodePos.clone(), mid, end);
+          globe.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(48)), new THREE.LineBasicMaterial({ color: GOLD, transparent: true, opacity: 0.45, blending: THREE.AdditiveBlending, depthWrite: false })));
+          var hub = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 8), new THREE.MeshBasicMaterial({ color: MINT }));
+          hub.position.copy(end); globe.add(hub);
+          var pulse = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow, color: GOLD, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+          pulse.scale.setScalar(0.28); globe.add(pulse);
+          return { curve: curve, pulse: pulse, offset: idx * 0.25 };
+        });
+        globe.rotation.z = 0.35;
+
+        // Hologram Screens
+        var screens = SCREENS.map(function (title, idx) {
+          var sc = makeHoloScreen(title, idx);
+          var a = (idx / SCREENS.length) * Math.PI * 2 + Math.PI / 4;
+          var mesh = new THREE.Mesh(
+            new THREE.CylinderGeometry(5.2, 5.2, 1.45, 32, 1, true, -0.28, 0.56),
+            new THREE.MeshBasicMaterial({ map: sc.tex, side: THREE.BackSide, transparent: true, opacity: 0.92 })
+          );
+          mesh.position.y = 2.45;
+          mesh.rotation.y = a + Math.PI;
+          world.add(mesh);
+          return { tick: sc.tick };
+        });
+
+        // 5 AI Pillars + Crystals
+        labelHost.innerHTML = '';
+        var cores = AI.map(function (ai, idx) {
+          var a = (idx / AI.length) * Math.PI * 2;
+          var pos = new THREE.Vector3(Math.sin(a) * 4.2, 0, Math.cos(a) * 4.2);
+          var grp = new THREE.Group();
+          grp.position.copy(pos);
+          world.add(grp);
+
+          var base = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.8, 0.25, 48), metal);
+          base.position.y = 0.125; grp.add(base);
+          var ring = new THREE.Mesh(new THREE.TorusGeometry(0.66, 0.02, 8, 48), new THREE.MeshBasicMaterial({ color: ai.color }));
+          ring.rotation.x = Math.PI / 2; ring.position.y = 0.25; grp.add(ring);
+
+          var col = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.55, 0.55, 2.1, 32, 1, true),
+            new THREE.MeshBasicMaterial({ map: beamTex, color: ai.color, transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false })
+          );
+          col.position.y = 1.3; grp.add(col);
+
+          var crystal = new THREE.Mesh(
+            new THREE.OctahedronGeometry(0.42, 0),
+            new THREE.MeshStandardMaterial({ color: ai.color, roughness: 0.15, metalness: 0.2, transparent: true, opacity: 0.92 })
+          );
+          crystal.position.y = 2.45; grp.add(crystal);
+
+          var cGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow, color: ai.color, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false }));
+          cGlow.position.y = 2.45; cGlow.scale.setScalar(1.6); grp.add(cGlow);
+
+          var light = new THREE.PointLight(ai.color, 0, 3.5, 1.8);
+          light.position.y = 2.45; grp.add(light);
+
+          var lbl = document.createElement('div');
+          lbl.className = 'floor-label';
+          lbl.style.setProperty('--c', ai.hex);
+          lbl.textContent = ai.name;
+          labelHost.appendChild(lbl);
+
+          return { group: grp, crystal: crystal, light: light, glow: cGlow, beam: col, label: lbl, color: ai.color };
+        });
+
+        var packets = cores.map(function (c) {
+          var s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow, color: c.color, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
+          s.scale.setScalar(0.45); world.add(s);
+          return { s: s, t: -1, mat: s.material, curve: null };
+        });
+
+        // Floating Light Dust
+        var DN = 240, dust = new Float32Array(DN * 3);
+        for (var dIdx = 0; dIdx < DN; dIdx++) {
+          var da = Math.random() * Math.PI * 2, dr = Math.random() * 8.5;
+          dust[dIdx * 3] = Math.sin(da) * dr;
+          dust[dIdx * 3 + 1] = Math.random() * 4.5;
+          dust[dIdx * 3 + 2] = Math.cos(da) * dr;
+        }
+        var dustGeo = new THREE.BufferGeometry();
+        dustGeo.setAttribute('position', new THREE.BufferAttribute(dust, 3));
+        world.add(new THREE.Points(dustGeo, new THREE.PointsMaterial({ color: 0x9ff7d6, size: 0.04, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false })));
+
+        var W = 1, H = 1, yaw = 0.6, vel = 0, dragging = false, lastX = 0, hovered = -1;
+        var ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+
+        function resize3D() {
+          W = host.clientWidth || 1;
+          H = host.clientHeight || 1;
+          renderer.setSize(W, H, false);
+          renderer.domElement.style.width = '100%';
+          renderer.domElement.style.height = '100%';
+          camera.aspect = W / H;
+          camera.fov = W / H < 1.2 ? 48 : 36;
+          camera.updateProjectionMatrix();
+        }
+        resize3D();
+        if ('ResizeObserver' in window) new ResizeObserver(resize3D).observe(host);
+        else window.addEventListener('resize', resize3D);
+
+        host.addEventListener('pointerdown', function (e) {
+          dragging = true; lastX = e.clientX;
+          try { host.setPointerCapture(e.pointerId); } catch (err) {}
+          host.style.cursor = 'grabbing';
+        });
+        host.addEventListener('pointermove', function (e) {
+          var r = host.getBoundingClientRect();
+          ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+          if (dragging) {
+            var dx = e.clientX - lastX; lastX = e.clientX;
+            vel = -dx * 0.005; yaw += vel;
+          }
+          ray.setFromCamera(ndc, camera);
+          var hits = ray.intersectObjects(cores.map(function (c) { return c.crystal; }));
+          hovered = hits.length ? cores.findIndex(function (c) { return c.crystal === hits[0].object; }) : -1;
+          if (!dragging) host.style.cursor = hovered >= 0 ? 'pointer' : 'grab';
+        });
+        host.addEventListener('pointerup', function (e) {
+          dragging = false; host.style.cursor = 'grab';
+          try { host.releasePointerCapture(e.pointerId); } catch (err) {}
+        });
+        host.addEventListener('pointerleave', function () { hovered = -1; });
+
+        var t0 = performance.now(), lastSpeaker = -1, lastScreen = 0;
+        var tmp = new THREE.Vector3(), globeTarget = new THREE.Vector3(0, 2.7, 0);
+
+        function frame3D(now) {
+          var t = Math.max(0, now - t0) / 1000;
+          if (!dragging) { vel *= 0.94; yaw += vel + 0.0022; }
+          var dist = 12.6;
+          camera.position.set(Math.sin(yaw) * dist, 6.1 + Math.sin(t * 0.25) * 0.25, Math.cos(yaw) * dist);
+          camera.lookAt(0, 1.45, 0);
+
+          floorMat.uniforms.uTime.value = t;
+          globe.rotation.y = t * 0.12;
+          coreLight.intensity = 5 + Math.sin(t * 2);
+
+          var speaker = Math.floor((t * 1000) / 2400) % cores.length;
+          var phase = ((t * 1000) % 2400) / 2400;
+          if (speaker !== lastSpeaker) {
+            lastSpeaker = speaker;
+            var src = cores[speaker].group.position.clone().setY(2.45);
+            var mid = src.clone().add(globeTarget).multiplyScalar(0.5).add(new THREE.Vector3(0, 1.2, 0));
+            packets[speaker].curve = new THREE.QuadraticBezierCurve3(src, mid, globeTarget);
+            packets[speaker].t = 0;
+          }
+
+          cores.forEach(function (c, idx) {
+            var isSp = idx === speaker, isHov = idx === hovered;
+            var k = isSp ? Math.sin(phase * Math.PI) : 0;
+            c.crystal.rotation.y = t * (0.8 + idx * 0.15);
+            c.crystal.rotation.x = Math.sin(t * 1.2 + idx) * 0.18;
+            var y = 2.45 + Math.sin(t * 2 + idx) * 0.08 + (isSp ? 0.2 * k : 0);
+            c.crystal.position.y = y; c.glow.position.y = y; c.light.position.y = y;
+            c.light.intensity = isSp ? 3.5 + k * 4 : isHov ? 2.5 : 0.4;
+            c.glow.scale.setScalar(1.5 + (isSp ? 0.9 * k : 0) + (isHov ? 0.4 : 0));
+            c.beam.material.opacity = 0.25 + (isSp ? 0.45 * k : 0) + (isHov ? 0.2 : 0);
+
+            c.group.getWorldPosition(tmp);
+            tmp.y = y + 0.72; tmp.project(camera);
+            var x = (tmp.x * 0.5 + 0.5) * W;
+            var yy = (-tmp.y * 0.5 + 0.5) * H;
+            c.label.style.transform = 'translate(' + x.toFixed(1) + 'px,' + yy.toFixed(1) + 'px) translate(-50%,-100%) scale(' + (0.9 + k * 0.15).toFixed(3) + ')';
+            c.label.classList.toggle('on', isSp);
+            c.label.classList.toggle('hot', isHov);
+          });
+
+          packets.forEach(function (p) {
+            if (p.t >= 1 || !p.curve) { p.mat.opacity = 0; return; }
+            p.t += 0.018;
+            var s = Math.min(1, p.t);
+            p.curve.getPoint(s, p.s.position);
+            p.mat.opacity = Math.sin(s * Math.PI) * 0.95;
+          });
+
+          arcs.forEach(function (a) {
+            var s = (t * 0.35 + a.offset) % 1;
+            a.curve.getPoint(s, a.pulse.position);
+            a.pulse.material.opacity = Math.sin(s * Math.PI);
+          });
+
+          var posAttr = dustGeo.attributes.position;
+          for (var di = 0; di < DN; di++) {
+            var yv = posAttr.getY(di) + 0.004;
+            if (yv > 4.5) yv = 0;
+            posAttr.setY(di, yv);
+          }
+          posAttr.needsUpdate = true;
+
+          if (now - lastScreen > 160) {
+            lastScreen = now;
+            screens.forEach(function (sc) { sc.tick(); });
+          }
+
+          renderer.render(scene, camera);
+          requestAnimationFrame(frame3D);
+        }
+        requestAnimationFrame(frame3D);
+      })();
+
+      /* Risk Profiling */
+      var profiles = {
+        conservative: {
+          title: 'Preset: Equomatic V7 SMC Guarded (Konservatif)',
+          dd: '15% – 20% Ekuitas',
+          lot: '0.01 lot per $1,000 (Cent/Micro)',
+          desc: 'Mengutamakan filter Anti-FOMO ketat, pengurangan eksposur saat rilis berita makro berdampak tinggi, dan prioritas preservasi modal.'
+        },
+        moderate: {
+          title: 'Preset: Equomatic V6 + V7 Balanced (Moderat)',
+          dd: '25% – 35% Ekuitas',
+          lot: 'Dinamis (R:R 1 : 2.4)',
+          desc: 'Menyeimbangkan frekuensi peluang harian pada sesi London & New York dengan pembatasan risiko otomatis berbasis Stop Loss wajib.'
+        },
+        aggressive: {
+          title: 'Preset: Equomatic V8 Quantum Harmonic (Agresif Terukur)',
+          dd: 'Batas Keras 50% Ekuitas',
+          lot: 'Adaptif dengan Auto-Halt Veto',
+          desc: 'Diperuntukkan khusus bagi trader berpengalaman yang memahami volatilitas tinggi XAUUSD serta fluktuasi ekuitas yang lebih lebar.'
+        }
+      };
+
+      var currentRisk = 'moderate';
+      var rpTitle = document.getElementById('rpTitle');
+      var rpDd = document.getElementById('rpDd');
+      var rpLot = document.getElementById('rpLot');
+      var rpDesc = document.getElementById('rpDesc');
+      var rpAck = document.getElementById('rpAck');
+      var rpCta = document.getElementById('rpCta');
+      var rpResult = document.getElementById('rpResult');
+
+      function syncCta() {
+        if (!rpCta || !rpAck) return;
+        if (rpAck.checked) {
+          rpCta.classList.remove('btn-disabled');
+          rpCta.setAttribute('aria-disabled', 'false');
+        } else {
+          rpCta.classList.add('btn-disabled');
+          rpCta.setAttribute('aria-disabled', 'true');
+          if (rpResult) rpResult.classList.remove('show');
+        }
+      }
+
+      document.querySelectorAll('.risk-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-risk') || 'moderate';
+          var data = profiles[key] || profiles.moderate;
+          currentRisk = key;
+          document.querySelectorAll('.risk-btn').forEach(function (b) {
+            b.classList.remove('active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
+          if (rpTitle) rpTitle.textContent = data.title;
+          if (rpDd) rpDd.textContent = data.dd;
+          if (rpLot) rpLot.textContent = data.lot;
+          if (rpDesc) rpDesc.textContent = data.desc;
+          if (rpResult) rpResult.classList.remove('show');
+          syncCta();
+        });
+      });
+
+      if (rpAck) rpAck.addEventListener('change', syncCta);
+      if (rpCta) {
+        rpCta.addEventListener('click', function () {
+          if (!rpAck || !rpAck.checked || !rpResult) return;
+          var labelMap = { conservative: 'Konservatif', moderate: 'Moderat', aggressive: 'Agresif Terukur' };
+          rpResult.innerHTML = '<strong>Simulasi Kecocokan Tercatat:</strong> Profil <b>' +
+            (labelMap[currentRisk] || 'Moderat') + '</b> (' + (profiles[currentRisk] ? profiles[currentRisk].title : '') +
+            ') sesuai ketentuan pencocokan Pasal 5 ayat (1) Perba No. 12/2022 untuk layanan PT. ABEZUDA JAYA KAPITAL.';
+          rpResult.classList.add('show');
+        });
+      }
+
+      /* FAQ */
+      document.querySelectorAll('.faq-q').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var item = btn.closest('.faq-item');
+          if (item) item.classList.toggle('open');
+        });
+      });
+
+      /* Document Modal */
+      var DOCS = {
+        company: {
+          title: 'Dokumen 01 — Keterangan Perusahaan PT. ABEZUDA JAYA KAPITAL',
+          html: '<p><strong>Nama Badan Usaha:</strong> PT. ABEZUDA JAYA KAPITAL</p>' +
+                '<p><strong>NPWP / Status Modal:</strong> 1000000012288016 (PMDN)</p>' +
+                '<p><strong>Alamat Kantor Resmi:</strong> JL. WIJAYA KUSUMA 1 NO. 1, Desa/Kelurahan Munggut, Kec. Wungu, Kab. Madiun, Provinsi Jawa Timur, Kode Pos 61381</p>' +
+                '<p><strong>Kontak Resmi:</strong> Telp. 0851 1131 9168 • Email: abezuda@gmail.com</p>' +
+                '<p><strong>Klasifikasi Usaha:</strong> KBLI 66173 / 66152 — Aktivitas Penasihat Berjangka / Advisori Perdagangan Berjangka Komoditas</p>' +
+                '<h4>1. Ruang Lingkup Usaha &amp; Teknologi</h4>' +
+                '<ul><li>Pemberian nasihat, riset, analisis pasar, dan edukasi perdagangan berjangka komoditi oleh Wakil Penasihat Berjangka (WPA).</li><li>Penyelenggaraan penyampaian nasihat berbasis teknologi informasi menggunakan mesin kuantitatif Equomatic sesuai Perba No. 12 Tahun 2022.</li></ul>' +
+                '<h4>2. Pernyataan Non-Custodial &amp; Susunan Pengurus</h4>' +
+                '<ul><li>Perusahaan tidak menerima setoran dana margin nasabah. Rekening transaksi nasabah berada di Pialang Berjangka berizin Bappebti.</li><li>Susunan Direksi, Komisaris, Pemegang Saham Pengendali, dan WPA tercantum dalam akta perusahaan untuk proses verifikasi Bappebti.</li></ul>'
+        },
+        agreement: {
+          title: 'Dokumen 02 — Draft Perjanjian Pemberian Jasa Penasihat Berjangka',
+          html: '<p>Perjanjian tertulis ini menjadi dasar hubungan hukum antara <strong>PT. ABEZUDA JAYA KAPITAL</strong> sebagai Penasihat Berjangka dengan <strong>Nasabah</strong>.</p>' +
+                '<h4>Pokok-Pokok Klausul Perjanjian</h4>' +
+                '<ul><li><strong>Objek Jasa:</strong> Penyampaian riset pasar, edukasi, dan/atau akses lisensi perangkat lunak mesin Equomatic sesuai profil risiko Nasabah.</li><li><strong>Skema Biaya Jasa (Fee-Based):</strong> Nasabah membayar biaya langganan tetap sesuai paket (30/90/180 hari). Tidak ada pemotongan saldo broker maupun bagi hasil (profit sharing).</li><li><strong>Kendali Eksekusi:</strong> Nasabah memiliki hak mutlak untuk mengaktifkan, menjeda, menyesuaikan risiko, atau menghentikan EA pada akun MT5 miliknya sendiri.</li><li><strong>Penyelesaian Sengketa:</strong> Mengutamakan musyawarah internal melalui kontak resmi 0851 1131 9168 / abezuda@gmail.com (maks. 1×24 jam respon awal), dilanjutkan mekanisme Bursa Berjangka, Bappebti, atau BAKTI.</li></ul>'
+        },
+        risk: {
+          title: 'Dokumen 03 — Pemberitahuan Adanya Risiko (Risk Disclosure & Pasal 9 Perba 12/2022)',
+          html: '<p><strong>PERHATIAN:</strong> Dokumen ini wajib dibaca, dipahami, dan disetujui sebelum Nasabah menggunakan jasa PT. ABEZUDA JAYA KAPITAL maupun perangkat Expert Advisor Equomatic.</p>' +
+                '<h4>Poin Pengungkapan Risiko Utama</h4>' +
+                '<ul><li>Perdagangan berjangka dengan sistem margin/leverage berisiko tinggi dan dapat mengakibatkan kerugian sebagian atau seluruh modal.</li><li>Hasil pengujian historis (backtest) maupun simulasi algoritma bukan merupakan jaminan kinerja di masa depan.</li><li>Penggunaan Expert Advisor dapat dipengaruhi risiko latensi jaringan, gangguan perangkat keras, pelebaran spread pasar, dan slippage eksekusi di sisi pialang.</li><li>Segala risiko akibat modifikasi parameter atau penggunaan EA di luar ketentuan resmi merupakan tanggung jawab Nasabah sendiri (Pasal 9 ayat 3 Perba 12/2022).</li></ul>'
+        },
+        aml: {
+          title: 'Dokumen 04 — Kebijakan APU-PPT (KYC/CDD) & Pelindungan Data Pribadi',
+          html: '<p>Dalam rangka memenuhi ketentuan Anti Pencucian Uang dan Pencegahan Pendanaan Terorisme (APU-PPT) di sektor Perdagangan Berjangka Komoditi serta UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP):</p>' +
+                '<h4>Penerapan Kepatuhan PT. ABEZUDA JAYA KAPITAL</h4>' +
+                '<ul><li><strong>Customer Due Diligence (CDD / KYC):</strong> Verifikasi identitas resmi (KTP/Paspor, NPWP, sumber dana biaya langganan, dan kesesuaian profil risiko) wajib dilakukan sebelum aktivasi layanan.</li><li><strong>Pencegahan Transaksi Mencurigakan:</strong> Pembayaran biaya jasa hanya diterima melalui transfer rekening perbankan atas nama Nasabah sendiri yang terverifikasi.</li><li><strong>Keamanan &amp; Privasi Data:</strong> Data profil risiko, log persetujuan, dan kredensial API disimpan terenkripsi tanpa akses penarikan dana dan hanya digunakan untuk kepatuhan regulasi.</li></ul>'
+        }
+      };
+
+      var modal = document.getElementById('docModal');
+      var modalTitle = document.getElementById('docModalTitle');
+      var modalBody = document.getElementById('docModalBody');
+      var closeBtn = document.getElementById('docModalClose');
+      var okBtn = document.getElementById('docModalOk');
+      var printBtn = document.getElementById('docPrintBtn');
+
+      function closeModal() { if (modal) modal.classList.remove('open'); }
+
+      document.querySelectorAll('[data-doc]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var doc = DOCS[btn.getAttribute('data-doc')];
+          if (!doc || !modal || !modalTitle || !modalBody) return;
+          modalTitle.textContent = doc.title;
+          modalBody.innerHTML = doc.html;
+          modal.classList.add('open');
+        });
+      });
+
+      if (closeBtn) closeBtn.addEventListener('click', closeModal);
+      if (okBtn) okBtn.addEventListener('click', closeModal);
+      if (printBtn) printBtn.addEventListener('click', function () { window.print(); });
+      if (modal) {
+        modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+      }
+    })();
+  </script>
+</body>
+</html>

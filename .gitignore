@@ -1,0 +1,9 @@
+.DS_Store
+Thumbs.db
+*.log
+*.bak
+.env
+node_modules/
+api/cache/*.json
+api/cache/*.lock
+api/cache/*.tmp

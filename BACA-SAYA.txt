@@ -1,0 +1,25 @@
+PT. ABEZUDA JAYA KAPITAL — Website (versi per halaman)
+=====================================================
+
+Struktur
+- *.html              : 10 halaman (index = Beranda, daftar = Pendaftaran)
+- assets/css/site.css : seluruh desain
+- assets/js/site.js   : seluruh interaksi (tema, 3D, grafik, FAQ, formulir, harga pasar, berita penting)
+- assets/js/kalender-cadangan.js : cadangan jadwal berita (dipakai bila api/kalender.php tidak jalan)
+- api/pasar.php       : harga indikatif (gold-api.com, ExchangeRate-API, CoinGecko), cache 60 detik
+- api/kalender.php    : rilis data berdampak tinggi (kalender ekonomi ForexFactory), cache 30 menit
+- api/cache/          : dibuat otomatis oleh PHP, harus bisa ditulis (writable) oleh server
+
+Kebutuhan hosting
+- PHP 7.4+ (disarankan 8.x) dengan ekstensi cURL atau allow_url_fopen aktif.
+- Folder api/cache harus writable (chmod 755/775 sesuai hosting).
+
+Cara kerja pita "Harga Pasar" & bar "Berita Penting"
+1. Di hosting (http/https): halaman membaca api/pasar.php dan api/kalender.php.
+2. Bila PHP tidak tersedia: harga diambil langsung dari penyedia publik oleh browser,
+   jadwal berita memakai kalender-cadangan.js.
+3. Bila semuanya gagal: pita menampilkan informasi perusahaan (bukan harga).
+
+Catatan: harga bersifat indikatif dan dapat tertunda; kurs valas diperbarui harian.
+Persentase perubahan emas/perak/valas dihitung terhadap harga penutupan hari sebelumnya (WIB)
+dan baru muncul setelah situs berjalan minimal satu hari di hosting.
