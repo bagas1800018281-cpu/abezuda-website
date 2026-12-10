@@ -8,7 +8,7 @@ Website profil perusahaan mandiri untuk **PT. ABEZUDA JAYA KAPITAL** (domain ter
 - **Alamat Kantor:** JL. WIJAYA KUSUMA 1 NO. 1, Desa/Kelurahan Munggut, Kec. Wungu, Kab. Madiun, Provinsi Jawa Timur, Kode Pos: 61381
 - **Telepon / WhatsApp Resmi:** 0851 1131 9168
 - **Email Resmi:** abezuda@gmail.com *(disarankan upgrade ke email domain PT saat domain aktif)*
-- **Inti Mesin & Teknologi:** Equomatic Quantitative Engine (5-AI Council Consensus, V6, V7 SMC, V8 Quantum Harmonic, Anti-FOMO Veto, Non-Custodial MT5 Execution Bridge)
+- **Inti Mesin & Teknologi:** Equomatic Quantitative Engine (5-AI Council Consensus, V6, V7 SMC, V8 Quantum Harmonic, Anti-FOMO Veto, Non-Custodial MT5 Execution Bridge) — *sementara tidak ditampilkan di website (menu Mesin Equomatic ditiadakan, Desember 2026)*
 
 ## Inisialisasi Git Terpisah
 Folder ini sengaja dibuat terpisah di luar `web_deploy` agar bisa di-commit ke repository dan domain sendiri:

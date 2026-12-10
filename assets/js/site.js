@@ -1011,21 +1011,21 @@
       /* Risk Profiling */
       var profiles = {
         conservative: {
-          title: 'Preset: Equomatic V7 SMC Guarded (Konservatif)',
+          title: 'Profil Konservatif — Preservasi Modal',
           dd: '15% – 20% Ekuitas',
-          lot: '0.01 lot per $1,000 (Cent/Micro)',
-          desc: 'Mengutamakan filter Anti-FOMO ketat, pengurangan eksposur saat rilis berita makro berdampak tinggi, dan prioritas preservasi modal.'
+          lot: 'Maks. 0,5–1% ekuitas',
+          desc: 'Frekuensi rekomendasi lebih rendah, menghindari rilis berita berdampak tinggi, dan prioritas menjaga modal.'
         },
         moderate: {
-          title: 'Preset: Equomatic V6 + V7 Balanced (Moderat)',
+          title: 'Profil Moderat — Seimbang',
           dd: '25% – 35% Ekuitas',
-          lot: 'Dinamis (R:R 1 : 2.4)',
-          desc: 'Menyeimbangkan frekuensi peluang harian pada sesi London & New York dengan pembatasan risiko otomatis berbasis Stop Loss wajib.'
+          lot: 'Maks. 1–2% ekuitas',
+          desc: 'Menyeimbangkan frekuensi peluang harian pada sesi London & New York dengan Stop Loss wajib di setiap rekomendasi.'
         },
         aggressive: {
-          title: 'Preset: Equomatic V8 Quantum Harmonic (Agresif Terukur)',
+          title: 'Profil Agresif Terukur — Berpengalaman',
           dd: 'Batas Keras 50% Ekuitas',
-          lot: 'Adaptif dengan Auto-Halt Veto',
+          lot: 'Maks. 2–3% ekuitas',
           desc: 'Diperuntukkan khusus bagi trader berpengalaman yang memahami volatilitas tinggi XAUUSD serta fluktuasi ekuitas yang lebih lebar.'
         }
       };
@@ -1078,7 +1078,7 @@
           var labelMap = { conservative: 'Konservatif', moderate: 'Moderat', aggressive: 'Agresif Terukur' };
           rpResult.innerHTML = '<strong>Simulasi Kecocokan Tercatat:</strong> Profil <b>' +
             (labelMap[currentRisk] || 'Moderat') + '</b> (' + (profiles[currentRisk] ? profiles[currentRisk].title : '') +
-            ') sesuai ketentuan pencocokan Pasal 5 ayat (1) Perba No. 12/2022 untuk layanan PT. ABEZUDA JAYA KAPITAL.';
+            ') sebagai bahan diskusi awal dengan tim kami saat verifikasi.';
           rpResult.classList.add('show');
         });
       }
@@ -1103,7 +1103,7 @@
                 '<p><strong>Kontak Resmi:</strong> Telp. 0851 1131 9168 • Email: abezuda@gmail.com</p>' +
                 '<p><strong>Klasifikasi Usaha:</strong> KBLI 66173 / 66152 — Aktivitas Penasihat Berjangka / Advisori Perdagangan Berjangka Komoditas</p>' +
                 '<h4>1. Ruang Lingkup Usaha &amp; Teknologi</h4>' +
-                '<ul><li>Pemberian nasihat, riset, analisis pasar, dan edukasi perdagangan berjangka komoditi oleh Wakil Penasihat Berjangka (WPA).</li><li>Penyelenggaraan penyampaian nasihat berbasis teknologi informasi menggunakan mesin kuantitatif Equomatic sesuai Perba No. 12 Tahun 2022.</li></ul>' +
+                '<ul><li>Pemberian nasihat, riset, analisis pasar, dan edukasi perdagangan berjangka komoditi oleh Wakil Penasihat Berjangka (WPA).</li><li>Penyelenggaraan nasihat berbasis teknologi informasi (Expert Advisor) setelah memperoleh persetujuan Bappebti sesuai Perba No. 12 Tahun 2022.</li></ul>' +
                 '<h4>2. Pernyataan Non-Custodial &amp; Susunan Pengurus</h4>' +
                 '<ul><li>Perusahaan tidak menerima setoran dana margin nasabah. Rekening transaksi nasabah berada di Pialang Berjangka berizin Bappebti.</li><li>Susunan Direksi, Komisaris, Pemegang Saham Pengendali, dan WPA tercantum dalam akta perusahaan untuk proses verifikasi Bappebti.</li></ul>'
         },
@@ -1111,11 +1111,11 @@
           title: 'Dokumen 02 — Draft Perjanjian Pemberian Jasa Penasihat Berjangka',
           html: '<p>Perjanjian tertulis ini menjadi dasar hubungan hukum antara <strong>PT. ABEZUDA JAYA KAPITAL</strong> sebagai Penasihat Berjangka dengan <strong>Nasabah</strong>.</p>' +
                 '<h4>Pokok-Pokok Klausul Perjanjian</h4>' +
-                '<ul><li><strong>Objek Jasa:</strong> Penyampaian riset pasar, edukasi, dan/atau akses lisensi perangkat lunak mesin Equomatic sesuai profil risiko Nasabah.</li><li><strong>Skema Biaya Jasa (Fee-Based):</strong> Nasabah membayar biaya langganan tetap sesuai paket (30/90/180 hari). Tidak ada pemotongan saldo broker maupun bagi hasil (profit sharing).</li><li><strong>Kendali Eksekusi:</strong> Nasabah memiliki hak mutlak untuk mengaktifkan, menjeda, menyesuaikan risiko, atau menghentikan EA pada akun MT5 miliknya sendiri.</li><li><strong>Penyelesaian Sengketa:</strong> Mengutamakan musyawarah internal melalui kontak resmi 0851 1131 9168 / abezuda@gmail.com (maks. 1×24 jam respon awal), dilanjutkan mekanisme Bursa Berjangka, Bappebti, atau BAKTI.</li></ul>'
+                '<ul><li><strong>Objek Jasa:</strong> Penyampaian rekomendasi transaksi, riset pasar, edukasi, dan konsultasi sesuai profil risiko Nasabah.</li><li><strong>Skema Biaya Jasa (Fee-Based):</strong> Nasabah membayar biaya langganan tetap sesuai paket (30/90/180 hari). Tidak ada pemotongan saldo broker maupun bagi hasil (profit sharing).</li><li><strong>Kendali Eksekusi:</strong> Seluruh keputusan dan eksekusi transaksi dilakukan Nasabah pada akun Pialang Berjangka miliknya sendiri.</li><li><strong>Penyelesaian Sengketa:</strong> Mengutamakan musyawarah internal melalui kontak resmi 0851 1131 9168 / abezuda@gmail.com (maks. 1×24 jam respon awal), dilanjutkan mekanisme Bursa Berjangka, Bappebti, atau BAKTI.</li></ul>'
         },
         risk: {
           title: 'Dokumen 03 — Pemberitahuan Adanya Risiko (Risk Disclosure & Pasal 9 Perba 12/2022)',
-          html: '<p><strong>PERHATIAN:</strong> Dokumen ini wajib dibaca, dipahami, dan disetujui sebelum Nasabah menggunakan jasa PT. ABEZUDA JAYA KAPITAL maupun perangkat Expert Advisor Equomatic.</p>' +
+          html: '<p><strong>PERHATIAN:</strong> Dokumen ini wajib dibaca, dipahami, dan disetujui sebelum Nasabah menggunakan jasa PT. ABEZUDA JAYA KAPITAL maupun perangkat Expert Advisor.</p>' +
                 '<h4>Poin Pengungkapan Risiko Utama</h4>' +
                 '<ul><li>Perdagangan berjangka dengan sistem margin/leverage berisiko tinggi dan dapat mengakibatkan kerugian sebagian atau seluruh modal.</li><li>Hasil pengujian historis (backtest) maupun simulasi algoritma bukan merupakan jaminan kinerja di masa depan.</li><li>Penggunaan Expert Advisor dapat dipengaruhi risiko latensi jaringan, gangguan perangkat keras, pelebaran spread pasar, dan slippage eksekusi di sisi pialang.</li><li>Segala risiko akibat modifikasi parameter atau penggunaan EA di luar ketentuan resmi merupakan tanggung jawab Nasabah sendiri (Pasal 9 ayat 3 Perba 12/2022).</li></ul>'
         },

@@ -2,7 +2,7 @@ PT. ABEZUDA JAYA KAPITAL — Website (versi per halaman)
 =====================================================
 
 Struktur
-- *.html              : 10 halaman (index = Beranda, daftar = Pendaftaran)
+- *.html              : 9 halaman (index = Beranda, daftar = Pendaftaran)
 - assets/css/site.css : seluruh desain
 - assets/js/site.js   : seluruh interaksi (tema, 3D, grafik, FAQ, formulir, harga pasar, berita penting)
 - assets/js/kalender-cadangan.js : cadangan jadwal berita (dipakai bila api/kalender.php tidak jalan)
